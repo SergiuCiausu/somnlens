@@ -1,0 +1,19 @@
+const C = require('./core.js'), t = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', n, x); if (!ok) process.exitCode = 1; };
+let q = Date.now(); const N = C.demo().map(C.analyse); console.log('demo set ms', Date.now() - q);
+const a = N[0], b = N[13], c = C.compare(a, b), tr = C.trend(N, a.share);
+t('example: observed 9 and 6', a.odi === 9 && b.odi === 6); t('example: adjusted 9 and 11.4', Math.abs(c.a - 9) < .01 && Math.abs(c.b - 11.4) < .01, c.pct + '% sure=' + c.sure);
+t('loose-sensor night is not scored', !N[6].scored, C.r1(N[6].usable) + 'h'); t('trend clear and rising', tr.dir === 1, 'slope/wk ' + (tr.slope * 7).toFixed(2) + ' used ' + tr.used); console.log(tr.pts.map(p => p.adj == null ? '-' : p.obs.toFixed(1) + '/' + p.adj.toFixed(1)).join(' '));
+q = Date.now(); const P = C.Proc(); let k = 0; for (const l of C.board(b, 0, 14400)) { P.push(l); k++; } console.log('4h raw ms', Date.now() - q, k, 'lines');
+const R = C.analyse(P.record(b.start, 'sensor')), B4 = b.events.filter(e => e.end < 14390); let er = 0, hn = 0, he = 0; for (let i = 20; i < R.n; i++) if (R.spo2[i] === R.spo2[i]) { er += Math.abs(R.spo2[i] - b.spo2[Math.max(0, i - 2)]); he += Math.abs(R.hr[i] - b.hr[i]); hn++; }
+t('raw signal: SpO2 recovered', er / hn < .8, 'mean err ' + (er / hn).toFixed(2)); t('raw signal: pulse recovered', he / hn < 3, 'mean err ' + (he / hn).toFixed(2)); t('raw signal: usable', hn / R.n > .97, (hn / R.n).toFixed(3));
+const hit = B4.filter(e => R.events.some(x => Math.abs(x.at - e.at) < 15)).length; t('raw signal: same drops', hit >= B4.length - 2 && R.events.length <= B4.length + 2, `${hit}/${B4.length}, found ${R.events.length}`);
+t('raw signal: positions', ['spate', 'stânga', 'dreapta'].every(p => R.pos.some(g => g.p === p)) && R.pos.length === b.pos.filter(g => g.from < 14400).length, R.pos.map(g => g.p).join());
+const P2 = C.Proc(); for (let i = 0; i < 1000; i++) P2.push(`${i * 20},500,600,0,0,16384`); t('no finger', P2.live.contact === 'none' && !C.analyse(P2.record(0, 'x')).usable); P2.push('garbage'); t('bad line counted', P2.stats.bad === 1);
+const P3 = C.Proc(), ls = [...C.board(b, 0, 60)]; ls.slice(0, 1500).forEach(l => P3.push(l, 0)); ls.slice(0, 1500).forEach((l, i) => P3.push(l, 5000)); t('board reset keeps time moving', P3.record(0, 'x').spo2.length > 55, P3.record(0, 'x').spo2.length);
+const P4 = C.Proc(); ls.slice(0, 1000).forEach(l => P4.push(l)); const gap = ls[999].split(','); gap[0] = 80000; P4.push(gap.join()); t('gap becomes missing, not invented', P4.record(0, 'x').spo2.slice(30, 78).every(x => x !== x));
+const rt = C.analyse(C.importCSV(C.toCSV(b), 0).rec); t('export then import is identical', rt.events.length === 36 && Math.abs(rt.rate.spate - 15) < .01 && rt.start === b.start, `${rt.events.length} ${rt.rate.spate}`);
+const gp = C.analyse(C.importCSV(C.toCSV(N[6]), 0).rec); t('gappy file stays unscored', !gp.scored);
+const cut = C.importCSV(C.toCSV(b).slice(0, 500000), 0); t('cut-off file still opens', cut.rec.spo2.length > 10000);
+const eu = 'Ora;SpO2;Puls\n' + [...Array(300)].map((_, i) => { const s = 86250 + i; return `${String((s / 3600 | 0) % 24).padStart(2, 0)}:${String((s / 60 | 0) % 60).padStart(2, 0)}:${String(s % 60).padStart(2, 0)};96,5;60`; }).join('\n'), ei = C.importCSV(eu, Date.now()); t('semicolons, comma decimals, midnight', ei.rec.spo2.length === 300 && Math.abs(ei.rec.spo2[5] - 96.5) < .01);
+for (const [n, s] of [['empty', ''], ['no oxygen column', 'a,b\n1,2\n3,4\n5,6'], ['sparse', 'time,spo2\n' + [...Array(50)].map((_, i) => i * 60 + ',96').join('\n')], ['text', 'salut\nce\nfaci\nbine']]) { let m = ''; try { C.importCSV(s, 0); } catch (e) { m = e.message; } t('rejects ' + n, !!m, m); }
+t('no comparison without position', !C.compare(a, C.analyse({ ...C.importCSV(C.toCSV(b).split('\n').map(l => l.split(',').slice(0, 3).join()).join('\n'), 0).rec })).ok);

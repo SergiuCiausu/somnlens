@@ -1,0 +1,151 @@
+/* SomnLens engine. No DOM. All medical numbers come from here, never from the interface or the model. */
+const Core = (() => {
+  const SLx = typeof SL !== 'undefined' ? SL : require('./data.js');
+  const RULE = { drop: 3, seconds: 10, baseline: 120, minUsable: 4, minStratum: .5 };
+  const MO = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+  const p2 = n => String(n).padStart(2, '0');
+  // A night belongs to the evening it started on.
+  const eve = ms => { const d = new Date(ms); if (d.getHours() < 12) d.setDate(d.getDate() - 1); return d; };
+  const key = ms => { const d = eve(ms); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+  const dateL = ms => { const d = eve(ms); return `${d.getDate()} ${MO[d.getMonth()]}`; };
+  const dateS = ms => { const d = eve(ms); return `${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}.`; };
+  const clock = (n, s) => { const d = new Date(n.start + s * 1000); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+
+  function detect(x) {
+    const out = [], n = x.length, w = new Float32Array(RULE.baseline + 1); let base = NaN, start = -1, ref = 0;
+    for (let i = 0; i < n; i++) {
+      if (i % 5 === 0) { let k = 0; for (let j = Math.max(0, i - RULE.baseline); j <= i; j++) if (x[j] === x[j]) w[k++] = x[j]; const v = w.subarray(0, k).sort(); base = k >= Math.min(30, i + 1) ? v[k >> 1] : NaN; }
+      if (x[i] !== x[i]) { start = -1; continue; }           // contact lost: an unfinished drop is not counted
+      if (start < 0) { if (x[i] <= base - RULE.drop) { start = i; ref = base; } }
+      else if (x[i] > ref - RULE.drop) {
+        if (i - start >= RULE.seconds) { let m = 101, at = start; for (let j = start; j < i; j++) if (x[j] < m) { m = x[j]; at = j; } out.push({ start, end: i, at, dur: i - start, min: m, depth: ref - m }); }
+        start = -1;
+      }
+    }
+    return out;
+  }
+  const stratum = p => p === 'spate' ? 'spate' : p === 'stânga' || p === 'dreapta' || p === 'față' ? 'lateral' : null;
+  const posAt = (r, s) => (r.pos.find(g => s < g.to) || r.pos[r.pos.length - 1] || { p: 'necunoscut' }).p;
+
+  function analyse(r) {
+    const n = r.spo2.length, hours = { spate: 0, lateral: 0, other: 0 }, cnt = { spate: 0, lateral: 0, other: 0 }; let ok = 0, low = 0, min = 101, hs = 0, hn = 0;
+    for (const g of r.pos) { const k = stratum(g.p) || 'other'; if (g.p === 'ridicat') continue; for (let i = g.from; i < Math.min(n, g.to); i++) if (r.spo2[i] === r.spo2[i]) { hours[k] += 1 / 3600; ok++; if (r.spo2[i] < 90) low++; if (r.spo2[i] < min) min = r.spo2[i]; } }
+    for (let i = 0; i < n; i++) if (r.hr[i] === r.hr[i]) { hs += r.hr[i]; hn++; }
+    const events = detect(r.spo2).map(e => { const p = posAt(r, e.at), pre = r.hr[Math.max(0, e.start - 10)]; let pk = 0; for (let j = e.at; j < Math.min(n, e.at + 40); j++) if (r.hr[j] > pk) pk = r.hr[j]; return { ...e, p, rise: pk && pre === pre ? Math.max(0, pk - pre) : null }; }).filter(e => e.p !== 'ridicat').map((e, i) => ({ ...e, i }));
+    events.forEach(e => cnt[stratum(e.p) || 'other']++);
+    for (const k in hours) hours[k] = Math.round(hours[k] * 3600) / 3600;
+    const usable = ok / 3600, known = hours.spate + hours.lateral;
+    return { ...r, n, events, hours, cnt, usable, H: n / 3600, odi: usable ? events.length / usable : 0, rate: { spate: hours.spate ? cnt.spate / hours.spate : null, lateral: hours.lateral ? cnt.lateral / hours.lateral : null }, share: known ? hours.spate / known : null, low: low / 60, min: ok ? min : null, hrAvg: hn ? hs / hn : null, scored: usable >= RULE.minUsable, date: dateL(r.start), short: dateS(r.start), key: key(r.start) };
+  }
+  const adj = (n, s) => (s ? n.rate.spate * s : 0) + (s < 1 ? n.rate.lateral * (1 - s) : 0);
+  const se = (n, s) => Math.sqrt(s * s * Math.max(1, n.cnt.spate) / n.hours.spate ** 2 + (1 - s) ** 2 * Math.max(1, n.cnt.lateral) / n.hours.lateral ** 2);
+  function why(n) {
+    if (!n.scored) return `Noaptea de ${n.date} are sub ${RULE.minUsable} ore cu semnal bun.`;
+    if (n.share == null) return `Noaptea de ${n.date} nu are date despre poziție.`;
+    if (n.hours.spate < RULE.minStratum) return `Noaptea de ${n.date} are sub 30 de minute pe spate, prea puțin pentru o rată.`;
+    if (n.hours.lateral < RULE.minStratum) return `Noaptea de ${n.date} are sub 30 de minute pe o parte, prea puțin pentru o rată.`;
+    return '';
+  }
+  // Two nights at the same position mix. Sure = how far the gap is from counting noise.
+  function compare(a, b, share) {
+    const reason = why(a) || why(b); if (reason) return { ok: false, reason };
+    const s = share ?? a.share, x = adj(a, s), y = adj(b, s), z = Math.abs(y - x) / Math.hypot(se(a, s), se(b, s));
+    const pc = x > 0 ? Math.round((y / x - 1) * 100) : null, oc = a.odi > 0 ? Math.round((b.odi / a.odi - 1) * 100) : null;
+    return { ok: true, share: s, a: x, b: y, pct: pc, obsPct: oc, dir: pc == null ? (y > 0 ? 1 : 0) : pc >= 10 ? 1 : pc <= -10 ? -1 : 0, sure: z >= 2.5 ? 'ridicată' : z >= 1.6 ? 'medie' : 'scăzută' };
+  }
+  function trend(nights, share) {
+    const t0 = nights.length ? nights[0].start : 0;
+    const pts = nights.map(n => ({ n, day: Math.round((n.start - t0) / 864e5), obs: n.scored ? n.odi : null, adj: why(n) || share == null ? null : adj(n, share), share: n.share }));
+    const v = pts.filter(p => p.adj != null); let slope = null, clear = false;
+    if (v.length >= 5) { const mx = v.reduce((s, p) => s + p.day, 0) / v.length, my = v.reduce((s, p) => s + p.adj, 0) / v.length, sx = v.reduce((s, p) => s + (p.day - mx) ** 2, 0); if (sx) { slope = v.reduce((s, p) => s + (p.day - mx) * (p.adj - my), 0) / sx; const rs = v.reduce((s, p) => s + (p.adj - my - slope * (p.day - mx)) ** 2, 0), e = Math.sqrt(rs / (v.length - 2) / sx); clear = Math.abs(slope) > 3 * e && Math.abs(slope) * 7 > .5; } }
+    return { pts, slope, clear, dir: clear ? Math.sign(slope) : 0, used: v.length };
+  }
+
+  /* ---------- raw sensor lines: ms,red,ir,ax,ay,az ---------- */
+  function Proc(opt = {}) {
+    let win = [], last = null, off = 0, sec = -1, lines = 0, bad = 0; const spo2 = [], hr = [], pos = [], cal = opt.cal || [0, 0, 1]; let live = { contact: 'none' };
+    const mean = (a, k) => { let s = 0; for (const x of a) s += x[k]; return s / a.length; };
+    function second() {
+      const w = win, n = w.length, dur = n > 1 ? w[n - 1][0] - w[0][0] : 0; let o = NaN, h = NaN, p = 'necunoscut', c = 'none';
+      if (n > 20 && dur > 2) {
+        const fs = (n - 1) / dur, R = mean(w, 1), IR = mean(w, 2), g = [mean(w, 3), mean(w, 4), mean(w, 5)], G = Math.hypot(...g);
+        if (G > 0) { const d = g.map(v => v / G), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], z = dot(d, cal), y = d[1], x = dot(d, [cal[2], 0, -cal[0]]); const m = Math.max(Math.abs(z), Math.abs(y), Math.abs(x)); p = m === Math.abs(z) ? (z > 0 ? 'spate' : 'față') : m === Math.abs(y) ? 'ridicat' : x < 0 ? 'stânga' : 'dreapta'; live.g = d; }
+        const mag = w.map(s => Math.hypot(s[3], s[4], s[5])), mm = mag.reduce((a, b) => a + b, 0) / n, mv = mm ? Math.sqrt(mag.reduce((a, b) => a + (b - mm) ** 2, 0) / n) / mm : 0;
+        const k = Math.max(2, Math.round(fs * .4)), hp = j => { const cs = [0]; for (const s of w) cs.push(cs[cs.length - 1] + s[j]); return w.map((s, i) => { const a = Math.max(0, i - k), b = Math.min(n, i + k + 1); return s[j] - (cs[b] - cs[a]) / (b - a); }).slice(k, n - k); };
+        const r = hp(1), q = hp(2), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), ar = rms(r), ai = rms(q), pi = ai / IR;
+        if (IR < (opt.minIR ?? 20000)) c = 'none'; else if (mv > .12) c = 'motion'; else if (!(pi > .0003 && pi < .08)) c = 'weak'; else {
+          const ac = L => { let s = 0, a = 0, b = 0; for (let i = L; i < q.length; i++) { s += q[i] * q[i - L]; a += q[i] ** 2; b += q[i - L] ** 2; } return s / Math.sqrt(a * b || 1); };
+          const lo = Math.floor(fs * .33), hi = Math.min(q.length >> 1, Math.ceil(fs * 1.5)), v = []; for (let L = lo; L <= hi; L++) v.push(ac(L)); const mx = Math.max(...v); let bi = -1; for (let i = 1; i < v.length - 1; i++) if (v[i] >= v[i - 1] && v[i] >= v[i + 1] && v[i] > mx * .88) { bi = i; break; }
+          if (bi > 0 && v[bi] > .5) { const D = v[bi - 1] - 2 * v[bi] + v[bi + 1], L = lo + bi + (D ? .5 * (v[bi - 1] - v[bi + 1]) / D : 0); h = 60 * fs / L; const ratio = (ar / R) / (ai / IR); o = Math.max(60, Math.min(100, 110 - 25 * ratio)); c = 'ok'; } else c = 'weak';
+        }
+        live.fs = fs;
+      }
+      spo2.push(o); hr.push(h); pos.push(p); live = { ...live, contact: c, spo2: o, hr: h, pos: p, sec: spo2.length };
+    }
+    return {
+      push(line, wall) {
+        const v = line.trim().split(/[,;\t ]+/).map(Number); if (v.length !== 6 || v.some(x => !Number.isFinite(x))) { if (line.trim()) bad++; return false; }
+        lines++; if (last != null && v[0] < last.ms - 1000) off = last.t + Math.max(0, wall != null && last.wall != null ? (wall - last.wall) / 1000 : 0) - v[0] / 1000; else if (last == null) off = -v[0] / 1000;
+        const t = off + v[0] / 1000; last = { ms: v[0], t, wall }; v[0] = t; const s = Math.floor(t); if (s - sec > 43200) return false;
+        while (sec < s) { if (sec >= 0) { if (win.length && win[win.length - 1][0] < sec - .5) win = []; second(); } sec++; while (win.length && win[0][0] < sec - 5) win.shift(); }
+        win.push(v); return true;
+      },
+      get live() { return live; }, get stats() { return { lines, bad, fs: live.fs }; }, get win() { return win; },
+      record(start, source) { const n = spo2.length, sm = new Float32Array(n); for (let i = 0; i < n; i++) { const a = spo2.slice(Math.max(0, i - 2), i + 3).filter(x => x === x).sort((a, b) => a - b); sm[i] = spo2[i] === spo2[i] ? a[a.length >> 1] : NaN; } return { start, source, spo2: sm, hr: Float32Array.from(hr), snore: null, pos: segs(pos) }; }
+    };
+  }
+  function segs(p, short = 20) { let o = []; p.forEach((v, i) => { const l = o[o.length - 1]; if (l && l.p === v) l.to = i + 1; else o.push({ p: v, from: i, to: i + 1 }); }); const r = []; for (const g of o) { const l = r[r.length - 1]; if (l && (l.p === g.p || g.to - g.from < short)) l.to = g.to; else if (l && l.to - l.from < short && r.length === 1) { r[0] = { p: g.p, from: 0, to: g.to }; } else r.push({ ...g }); } return r; }
+
+  /* A board that prints what the real one should, built from a known night. Used for tests and the labelled simulation. */
+  function* board(n, from = 0, to = n.n, fs = 50) {
+    let ph = 0, ms = 0; const G = { spate: [0, 0, 1], 'stânga': [-1, 0, 0], dreapta: [1, 0, 0], 'față': [0, 0, -1], ridicat: [0, 1, 0] };
+    for (let i = from * fs; i < to * fs; i++) { const s = Math.min(n.n - 1, i / fs | 0), g = G[posAt(n, s)], h = n.hr[s], o = n.spo2[s]; ph += h / 60 / fs; const f = ph % 1, b = Math.exp(-(((f - .2) / .1) ** 2)) + .35 * Math.exp(-(((f - .5) / .12) ** 2)), R = (110 - o) / 25, nz = Math.sin(i * 12.9898) * 6; yield `${Math.round(ms)},${Math.round(90000 * (1 - .012 * R * b) + nz)},${Math.round(120000 * (1 - .012 * b) + nz)},${g[0] * 16384 | 0},${g[1] * 16384 | 0},${(g[2] * 16384 | 0) + (Math.sin(i / fs * 1.5) * 90 | 0)}`; ms += 1000 / fs; }
+  }
+
+  /* ---------- import ---------- */
+  const POS = { spate: 'spate', back: 'spate', supine: 'spate', stanga: 'stânga', left: 'stânga', dreapta: 'dreapta', right: 'dreapta', fata: 'față', front: 'față', prone: 'față', burta: 'față', ridicat: 'ridicat', upright: 'ridicat' };
+  const plain = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/["']/g, '').trim();
+  function importCSV(text, fallbackStart) {
+    const L = text.replace(/^﻿/, '').split(/\r?\n/).filter(x => x.trim() && !x.startsWith('#')); if (L.length < 3) throw Error('Fișierul este gol sau are mai puțin de trei rânduri.');
+    const sep = ['\t', ';', ','].map(c => [c, L[1].split(c).length]).sort((a, b) => b[1] - a[1])[0][0], head = L[0].split(sep).map(plain), hasHead = head.some(h => /[a-z]{2}/.test(h) && !/^\d/.test(h));
+    const iRed = head.findIndex(h => h === 'red' || h === 'rosu'), cols = L[1].split(sep).length;
+    if (iRed >= 0 || (!hasHead && cols === 6)) {
+      const p = Proc(); for (let i = hasHead ? 1 : 0; i < L.length; i++) p.push(L[i]); const r = p.record(fallbackStart, 'import'); if (r.spo2.length < 60) throw Error('Semnalul brut are sub un minut de date citibile.');
+      return { rec: r, skipped: p.stats.bad, kind: 'semnal brut' };
+    }
+    const find = re => head.findIndex(h => re.test(h)), io = find(/spo2|oxig|oxyg|satur/), ih = find(/puls|\bhr\b|bpm|heart|^pr\b/), it = find(/time|timp|ora|date|data|second|^s$|^t$/), ip = find(/pozi|posi/);
+    if (io < 0) throw Error('Nu găsesc o coloană cu oxigenul. Numele ei trebuie să conțină „SpO2” sau „oxygen”.');
+    const num = s => { const v = parseFloat(String(s ?? '').replace(/["%\s]/g, '').replace(',', '.')); return Number.isFinite(v) ? v : NaN; };
+    let t0 = null, start = fallbackStart, skipped = 0, prev = -1, add = 0; const rows = [];
+    for (let i = 1; i < L.length; i++) {
+      const c = L[i].split(sep); if (c.length < head.length - 1) { skipped++; continue; } let t = i - 1;
+      if (it >= 0) { const s = c[it].replace(/"/g, '').trim(), m = s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/); if (m && /\d{4}/.test(s)) { const D = s.match(/(\d{4})-(\d{2})-(\d{2})/) || (x => x && [0, x[3], x[2], x[1]])(s.match(/(\d{2})[./](\d{2})[./](\d{4})/)); if (!D) { skipped++; continue; } const ms = +new Date(+D[1], D[2] - 1, +D[3], +m[1], +m[2], +(m[3] || 0)); if (t0 == null) { t0 = ms; start = ms; } t = (ms - t0) / 1000; } else if (m) { const q = +m[1] * 3600 + +m[2] * 60 + +(m[3] || 0); if (t0 == null) { t0 = q; const d = new Date(fallbackStart); d.setHours(+m[1], +m[2], +(m[3] || 0), 0); start = +d; } if (q + add - t0 < prev - 43200) add += 86400; t = q + add - t0; } else { const q = num(s); if (q !== q) { skipped++; continue; } if (t0 == null) t0 = q; t = q - t0; } }
+      if (t < prev || t > 57600) { skipped++; continue; } prev = t; rows.push([t, num(c[io]), ih >= 0 ? num(c[ih]) : NaN, ip >= 0 ? POS[plain(c[ip] || '')] || 'necunoscut' : 'necunoscut']);
+    }
+    if (rows.length < 2) throw Error('Nu am putut citi ora din fișier. Folosește secunde sau HH:MM:SS.');
+    const n = Math.floor(rows[rows.length - 1][0]) + 1; if (n < 60) throw Error('Înregistrarea are sub un minut.');
+    const d = rows.slice(1).map((r, i) => r[0] - rows[i][0]).sort((a, b) => a - b), step = Math.max(1, d[d.length >> 1]); if (step > 10) throw Error(`Există o valoare la fiecare ${Math.round(step)} secunde. Pentru scăderi este nevoie de cel mult 10 secunde.`);
+    const spo2 = new Float32Array(n).fill(NaN), hr = new Float32Array(n).fill(NaN), pos = Array(n).fill(null);
+    for (const [t, o, h, p] of rows) for (let k = 0; k < step; k++) { const i = Math.floor(t) + k; if (i < n) { spo2[i] = o >= 50 && o <= 100 ? o : NaN; hr[i] = h >= 25 && h <= 220 ? h : NaN; pos[i] = p; } }
+    let lp = 'necunoscut'; for (let i = 0; i < n; i++) pos[i] ? lp = pos[i] : pos[i] = lp;
+    if (!spo2.some(x => x === x)) throw Error('Coloana cu oxigenul nu are valori între 50 și 100.');
+    return { rec: { start, source: 'import', spo2, hr, snore: null, pos: segs(pos, 1) }, skipped, kind: 'valori pe secundă' };
+  }
+  function toCSV(n) { const o = ['timp,spo2,puls,pozitie'], d = s => { const x = new Date(n.start + s * 1000); return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())} ${p2(x.getHours())}:${p2(x.getMinutes())}:${p2(x.getSeconds())}`; }; for (let i = 0; i < n.n; i++) o.push(`${d(i)},${n.spo2[i] === n.spo2[i] ? n.spo2[i].toFixed(1) : ''},${n.hr[i] === n.hr[i] ? n.hr[i].toFixed(0) : ''},${posAt(n, i)}`); return o.join('\n'); }
+
+  function demo() {
+    const T = SLx.trend, mk = (g, i, rec) => ({ id: 'demo-' + i, start: +new Date(2026, 11, i + 2, 0, i === 0 ? 23 * 60 + 25 : i === 13 ? 23 * 60 + 40 : 23 * 60 + (i * 17) % 50), source: 'demo', spo2: rec.spo2, hr: rec.hr, snore: rec.snore, pos: rec.pos });
+    return T.map((t, i) => {
+      if (i === 0) return mk(t, i, SLx.A); if (i === 13) return mk(t, i, SLx.B);
+      const bh = Math.round(6 * t.share * 20) / 20, sh = 6 - bh, nb = Math.round(t.back * bh), ns = Math.round(t.side * sh), a = Math.round(bh * 11) / 20, r = SLx.night({ seed: 100 + i, date: '', label: '', startMin: 0, segs: [{ p: 'stânga', h: sh / 3, n: Math.floor(ns / 3) }, { p: 'spate', h: a, n: Math.round(nb * a / bh) }, { p: 'dreapta', h: sh / 3, n: Math.floor(ns / 3) }, { p: 'spate', h: bh - a, n: nb - Math.round(nb * a / bh) }, { p: 'stânga', h: sh / 3, n: ns - 2 * Math.floor(ns / 3) }] });
+      r.pos.forEach(g => { g.from = Math.round(g.from); g.to = Math.round(g.to); });
+      if (i === 6) for (let k = 9000; k < 19800; k++) r.spo2[k] = r.hr[k] = NaN;    // a night with a loose sensor
+      return mk(t, i, r);
+    });
+  }
+  const top = (n, k = 4, p) => n.events.filter(e => !p || stratum(e.p) === p).sort((a, b) => a.min - b.min).slice(0, k).map(e => ({ time: clock(n, e.at), position: e.p, min: Math.round(e.min), seconds: e.dur }));
+  const r1 = x => x == null ? null : Math.round(x * 10) / 10;
+  const brief = n => ({ id: n.id, date: n.date, usableHours: r1(n.usable), totalHours: r1(n.H), scored: n.scored, drops: n.events.length, perHour: r1(n.odi), backPercent: n.share == null ? null : Math.round(n.share * 100), backRate: r1(n.rate.spate), sideRate: r1(n.rate.lateral), lowest: n.min == null ? null : Math.round(n.min), minutesBelow90: r1(n.low), pulse: n.hrAvg == null ? null : Math.round(n.hrAvg) });
+  return { RULE, detect, analyse, adj, compare, trend, why, Proc, board, importCSV, toCSV, demo, top, brief, posAt, stratum, clock, dateL, dateS, key, segs, r1 };
+})();
+if (typeof module !== 'undefined') module.exports = Core;

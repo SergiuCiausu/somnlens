@@ -1,0 +1,7 @@
+/* Version 6: the 6c layout, with its three chapters around one animated scene. On a phone the scene is pinned above the text. */
+#land.vc{
+.tale{padding:0}.tale .w{display:grid;grid-template-columns:minmax(0,1fr)}.stage{position:sticky;top:60px;z-index:5;height:44svh;min-height:280px;margin:0 -14px;padding:10px 14px 0;background:linear-gradient(var(--bgc) 88%,transparent)}.stage>div{height:100%}
+.beat{min-height:74svh;display:grid;align-items:center;scroll-margin-top:calc(44svh + 60px)}.beat:last-child{min-height:60svh}.beat h2{margin:8px 0 8px}.beat p:not(.num){color:var(--k2);font-size:16px;max-width:46ch}.beat .num{font-size:clamp(40px,13vw,60px)}
+@media(min-width:900px){.tale .w{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px}.stage{order:2;top:calc(50svh - min(38svh,290px) + 20px);height:min(76svh,580px);margin:0;padding:26px 14px 14px 22px;border-radius:30px;background:var(--panel);background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:var(--sh);align-self:start;margin-bottom:12svh}
+.beat{min-height:100svh;scroll-margin-top:0}.beat:last-child{min-height:100svh}.beat>div{opacity:.28;transition:opacity .35s var(--out)}.beat.on>div{opacity:1}.beat .num{font-size:clamp(60px,6.4vw,86px)}.beat h2{margin:14px 0 10px}.beat p:not(.num){font-size:17px}}
+}

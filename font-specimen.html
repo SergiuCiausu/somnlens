@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type pairings · SomnLens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&amp;family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pliant:ital,wght@0,100..900;1,100..900&amp;family=Commissioner:wght@100..900&amp;family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=Reddit+Sans:ital,wght@0,200..900;1,200..900&amp;family=Reddit+Mono:wght@200..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&amp;family=Zalando+Sans:ital,wght@0,200..900;1,200..900&amp;family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&amp;family=Azeret+Mono:ital,wght@0,100..900;1,100..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Lilex:ital,wght@0,100..700;1,100..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&amp;family=Encode+Sans:wght@100..900&amp;family=Roboto+Mono:ital,wght@0,100..700;1,100..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Lilex:ital,wght@0,100..700;1,100..700&amp;display=swap">
+<style>
+
+:root{
+  --paper:#f5f3ee;--card:#fffdf9;--ink:#1d1c1a;--muted:#6f6a62;--line:#e3dfd6;--soft:#efebe3;
+  --accent:#2f4bd8;--accent-ink:#fff;--good:#1f7a4d;--warn:#a5521b;--star:#d49a00;
+  --ui:system-ui,-apple-system,"Segoe UI",sans-serif;--radius:12px;--base:17px;
+}
+[data-theme=dark]{
+  --paper:#141414;--card:#1d1c1b;--ink:#ecebe6;--muted:#a29d94;--line:#34322e;--soft:#272522;
+  --accent:#8fa2ff;--accent-ink:#0f1225;--good:#6cc79a;--warn:#e9a16b;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+h2.sec{font:600 13px/1 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:56px 0 18px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{font-weight:700;font-size:16px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;overflow:hidden;max-height:26px;flex:1}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.ctrl{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ctrl label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.ctrl input[type=range]{width:90px;accent-color:var(--accent)}
+.ctrl input[type=text]{width:220px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* recommendation */
+.rec{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:34px}
+.rec-why{background:var(--card);border-radius:var(--radius);padding:26px 28px;border:1px solid var(--line)}
+.rec-why .k{font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rec-why h3{font:700 24px/1.2 var(--ui);margin:8px 0 12px}
+.rec-why p{margin:0 0 12px;color:var(--ink)}
+ul.pc{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+ul.pc li{padding:3px 0 3px 22px;position:relative}
+ul.pc li::before{position:absolute;left:0;font-weight:700}
+ul.pc li.pro::before{content:"+";color:var(--good)}
+ul.pc li.con::before{content:"–";color:var(--warn)}
+
+/* grid of thumbnails */
+.filters{display:flex;gap:6px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}
+.thumb{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px 14px;cursor:pointer;transition:border-color .15s,transform .15s;min-height:212px;display:flex;flex-direction:column}
+.thumb:hover{border-color:var(--muted);transform:translateY(-1px)}
+.thumb.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.t-aa{font-family:var(--fh);font-weight:var(--hw);font-size:46px;line-height:1;margin-bottom:10px;font-synthesis:none}
+.t-h{font-family:var(--fh);font-weight:var(--hw);font-size:19px;line-height:1.15;margin-bottom:8px;font-synthesis:none;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-b{font-family:var(--fb);font-size:13.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden;font-synthesis:none}
+.t-meta{margin-top:auto;padding-top:12px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.t-meta b{color:var(--ink)}
+.tier{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--soft);font-weight:600}
+.tier.safe{color:var(--good)}.tier.bold{color:var(--warn)}.tier.distinctive{color:var(--accent)}
+.star{position:absolute;top:10px;right:10px;border:0;background:none;font-size:19px;cursor:pointer;color:var(--muted);padding:4px;line-height:1}
+.star.on{color:var(--star)}
+.top-pick{position:absolute;top:14px;right:42px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+
+/* detail */
+.dhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.dhead h3{font:700 26px/1.15 var(--ui);margin:0}
+.dhead .names{color:var(--muted);font-size:14px;margin-top:4px}
+.dhead .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.note{font-size:13px;color:var(--muted)}
+
+/* the in-context mock (uses only the candidate fonts) */
+.mock{--fs:var(--base);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:46px 52px;font-family:var(--fb);font-size:var(--fs);line-height:1.62;color:var(--ink);font-synthesis:none}
+.mock [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px}
+.m-eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.m-h1{font-family:var(--fh);font-weight:var(--hw);font-size:3.15em;line-height:1.06;letter-spacing:-.012em;margin:.25em 0 .3em;max-width:18ch}
+.m-lede{font-size:1.22em;line-height:1.45;color:var(--muted);max-width:40ch;margin:0 0 1.2em}
+.m-actions{display:flex;gap:10px;margin-bottom:2.6em}
+.m-btn{font-family:var(--fb);font-weight:600;font-size:.88em;border-radius:8px;padding:.7em 1.15em;border:1.5px solid var(--ink);background:var(--ink);color:var(--card)}
+.m-btn.ghost{background:transparent;color:var(--ink)}
+.m-cols{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;border-top:1px solid var(--line);padding-top:2.2em}
+.m-article{max-width:66ch}
+.m-article h2{font-family:var(--fh);font-weight:var(--hw);font-size:1.75em;line-height:1.15;margin:0 0 .5em}
+.m-article h3{font-family:var(--fh);font-weight:var(--hw);font-size:1.25em;line-height:1.2;margin:1.5em 0 .4em}
+.m-article p{margin:0 0 1em}
+.m-article blockquote{font-family:var(--fh);font-size:1.4em;line-height:1.3;margin:1.1em 0;padding-left:.8em;border-left:3px solid var(--accent)}
+.m-lang{font-size:.92em;color:var(--muted)}
+.m-side{display:flex;flex-direction:column;gap:18px}
+.m-card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--paper)}
+.m-label{font-size:.66em;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.m-stat{font-size:1.9em;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;margin:.1em 0 .2em}
+.m-delta{font-size:.8em;color:var(--good);font-weight:600}
+.m-table{width:100%;border-collapse:collapse;font-size:.84em;font-variant-numeric:tabular-nums}
+.m-table th{text-align:left;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 0 .5em}
+.m-table td{padding:.42em 0;border-top:1px solid var(--line)}
+.m-table td:not(:first-child),.m-table th:not(:first-child){text-align:right}
+.m-field{display:flex;flex-direction:column;gap:5px;font-size:.84em}
+.m-field span{font-weight:600}
+.m-input{border:1px solid var(--line);border-radius:7px;padding:.55em .7em;background:var(--card);color:var(--muted)}
+.m-check{font-size:.82em;color:var(--muted)}
+.m-code{font-family:var(--fm);font-size:.8em;line-height:1.55;background:var(--soft);border-radius:8px;padding:12px 14px;margin:0;overflow:auto;white-space:pre}
+.mock.compact{padding:30px 32px}
+.mock.compact .m-h1{font-size:2.5em}
+.mock.compact .m-cols{grid-template-columns:1fr;gap:20px}
+
+/* font panels */
+.fp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;margin-bottom:18px;font-synthesis:none}
+.fp-head{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.fp-name{font-size:40px;line-height:1.05}
+.fp-role{font:600 11px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.fp-meta{color:var(--muted);font-size:13px}
+.fp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.row{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.row .k{font:12px var(--ui);color:var(--muted);text-align:right}
+.row .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp h4{font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.charset{font-size:26px;line-height:1.45;letter-spacing:.03em;word-break:break-all}
+.weights{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:26px}
+.weights small{font:11px var(--ui);color:var(--muted);display:block}
+.missing{font:600 12px var(--ui);color:var(--warn)}
+
+/* install */
+.inst{display:grid;grid-template-columns:180px 1fr;gap:20px}
+.inst-tabs{display:flex;flex-direction:column;gap:4px}
+.inst-tabs .tab{text-align:left;border:0;border-left:2px solid transparent;margin:0;border-radius:0}
+.inst-tabs .tab.on{border-left-color:var(--ink)}
+.codebox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.codebox pre{margin:0;padding:20px 22px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre}
+.codebox .btn{position:absolute;top:10px;right:10px}
+
+/* compare */
+.cmp-bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.cmp-bar select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);max-width:340px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* tell claude */
+.tell{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.panel select{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);margin:4px 0 10px}
+.msg{width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper);font:13.5px/1.5 var(--ui);resize:vertical}
+.sl-list{list-style:none;padding:0;margin:8px 0 12px}
+.sl-list li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:14px}
+.sl-list input{accent-color:var(--accent)}
+
+/* alternatives */
+.alts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}
+.alts li{font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.alts span{color:var(--muted)}
+footer{margin:64px 0 40px;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--paper);
+  padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:980px){
+  .rec,.m-cols,.cmp,.tell,.inst{grid-template-columns:1fr}
+  .ctrl input[type=text],.ctrl label{display:none}
+  .chips{display:none}
+  .mock{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Type pairings <span id="t-title"></span></div>
+  <div class="chips" id="brief-chips"></div>
+  <div class="ctrl">
+    <input type="text" id="headline-in" placeholder="Try your own headline…" aria-label="Sample headline">
+    <label>Text size <input type="range" id="size" min="14" max="21" step="1" value="17" aria-label="Body text size"><span id="size-v">17px</span></label>
+    <button class="btn" id="theme" aria-label="Toggle dark mode">Dark</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <div class="rec" id="rec"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">All pairings</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="detail-sec">
+    <h2 class="sec">Pairing in detail</h2>
+    <div class="dhead">
+      <div><h3 id="d-title"></h3><div class="names" id="d-names"></div></div>
+      <div class="acts">
+        <button class="btn" id="d-star">☆ Shortlist</button>
+        <button class="btn" id="d-swap" title="Preview with heading and body fonts swapped">⇄ Swap roles</button>
+        <button class="btn" id="d-compare">Compare…</button>
+        <button class="btn primary" id="d-apply">Copy “apply this” message</button>
+      </div>
+    </div>
+    <div class="tabs" id="d-tabs">
+      <button class="tab on" data-tab="context">In context</button>
+      <button class="tab" data-tab="fonts">The fonts</button>
+      <button class="tab" data-tab="why">Why it works</button>
+      <button class="tab" data-tab="install">Install</button>
+    </div>
+    <div id="d-body"></div>
+  </section>
+
+  <section id="compare-sec">
+    <h2 class="sec">Compare side by side</h2>
+    <div class="cmp-bar">
+      <select id="cmp-a" aria-label="First pairing"></select><span class="note">vs</span>
+      <select id="cmp-b" aria-label="Second pairing"></select>
+    </div>
+    <div class="cmp" id="cmp"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">Tell Claude what you want</h2>
+    <div class="tell">
+      <div class="panel">
+        <h3>Your shortlist</h3>
+        <div class="note">Star pairings above, pick the one to apply, then paste the message back to Claude.</div>
+        <ul class="sl-list" id="sl-list"></ul>
+        <textarea class="msg" id="sl-msg" readonly aria-label="Message for Claude"></textarea>
+        <div style="margin-top:10px"><button class="btn primary" id="sl-copy">Copy message</button></div>
+      </div>
+      <div class="panel">
+        <h3>Mix your own</h3>
+        <div class="note">Take the heading from one pairing and the body from another.</div>
+        <label class="note" for="mx-h">Headings</label><select id="mx-h"></select>
+        <label class="note" for="mx-b">Body text</label><select id="mx-b"></select>
+        <label class="note" for="mx-m">Code (optional)</label><select id="mx-m"></select>
+        <div class="mock compact" id="mx-prev" style="padding:18px 22px;margin-bottom:12px"></div>
+        <textarea class="msg" id="mx-msg" readonly aria-label="Mix message for Claude"></textarea>
+        <div style="margin-top:10px"><button class="btn primary" id="mx-copy">Copy message</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alts-sec">
+    <h2 class="sec">Considered and set aside</h2>
+    <ul class="alts" id="alts"></ul>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = {"title": "SomnLens", "generated": "2026-12-16", "brief": {"moods": ["calm", "modern", "trustworthy", "futuristic"], "lang": ["ro"], "context": "app", "distinctive": 0.55}, "copy": {"headline": "Somnul tău poate arăta mai bine și totuși să se înrăutățească", "subhead": "SomnLens compară nopțile la aceeași poziție a corpului, ca schimbarea reală să nu se ascundă în medie.", "paragraph": "Pe spate ai avut <strong>15 scăderi pe oră<\/strong>, față de 12 în noaptea anterioară. Pe o parte, rata a crescut de la 3 la 4,2. Este un semnal de discutat cu medicul, <em>nu un diagnostic<\/em>.", "paragraph2": "A pairing works when the two voices are clearly different yet share a rhythm. Headlines can be loud; <strong>body text must be patient<\/strong>, comfortable at sixteen pixels and still steady after a thousand words. Numbers deserve attention too: prices, dates and tables need figures that line up.", "button": "Vezi noaptea", "label": "Saturație minimă", "numbers": "0123456789 · 11,4/h · 93% · 23:40", "code": "const total = items.reduce((sum, i) => sum + i.price, 0);", "paragraph3": "Long reading reveals what a short sample hides: uneven spacing, letters that clump together, an italic that shouts. If this paragraph still feels calm, the body font is doing its job.", "project": "SomnLens", "eyebrow": "Noaptea de 15 decembrie", "button2": "Compară pozițiile", "lang_sample": "Șase țări își schimbă înțelesul: ăâîșț ĂÂÎȘȚ", "h2": "Ce s-a schimbat peste noapte", "h3": "Scăderi pe poziții", "delta": "+26,7%", "field_label": "Circumferința gâtului", "field_value": "41 cm", "table_head": ["Poziție", "Ore", "Scăderi/h"], "table_rows": [["Pe spate", "1,0", "15,0"], ["Pe o parte", "5,0", "4,2"]], "check": "Send me the weekly digest", "quote": "Typography is what language looks like."}, "pairings": [{"rank": 1, "tier": "distinctive", "score": 0.904, "roles": {"heading": "Google Sans", "body": "Google Sans", "mono": "Iosevka Charon Mono"}, "why": "Rounded, calm, very clear Romanian diacritics and figures; one family keeps a dense app quiet.", "pros": ["single family: hierarchy comes from size and weight"], "cons": [], "kb": 158.3, "x_height_ratio": 1.0, "url": "https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&amp;family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Google_Sans, Iosevka_Charon_Mono } from 'next/font/google';\n\nexport const headingFont = Google_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const monoFont = Iosevka_Charon_Mono({ weight: ['300', '400', '500', '700'], style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Iosevka Charon Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/google-sans @fontsource/iosevka-charon-mono\n\nimport '@fontsource-variable/google-sans';\nimport '@fontsource-variable/google-sans/wght-italic.css';\nimport '@fontsource/iosevka-charon-mono/400.css';\nimport '@fontsource/iosevka-charon-mono/500.css';\nimport '@fontsource/iosevka-charon-mono/700.css';\nimport '@fontsource/iosevka-charon-mono/400-italic.css';\n\n:root {\n  --font-heading: 'Google Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Google Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 2, "tier": "distinctive", "score": 0.906, "roles": {"heading": "Pliant", "body": "Commissioner", "mono": "Iosevka Charon"}, "why": "Pliant gives headlines a soft engineered character; Commissioner stays readable small.", "pros": ["same category but clearly different shapes", "matching x-heights (1.04)"], "cons": [], "kb": 208.3, "x_height_ratio": 1.04, "url": "https://fonts.googleapis.com/css2?family=Pliant:ital,wght@0,100..900;1,100..900&family=Commissioner:wght@100..900&family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Pliant:ital,wght@0,100..900;1,100..900&amp;family=Commissioner:wght@100..900&amp;family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Pliant', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Pliant, Commissioner, Iosevka_Charon } from 'next/font/google';\n\nexport const headingFont = Pliant({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Commissioner({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Iosevka_Charon({ weight: ['300', '400', '500', '700'], style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Pliant', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Pliant', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Iosevka Charon', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/pliant @fontsource-variable/commissioner @fontsource/iosevka-charon\n\nimport '@fontsource-variable/pliant';\nimport '@fontsource-variable/pliant/wght-italic.css';\nimport '@fontsource-variable/commissioner';\nimport '@fontsource/iosevka-charon/400.css';\nimport '@fontsource/iosevka-charon/500.css';\nimport '@fontsource/iosevka-charon/700.css';\nimport '@fontsource/iosevka-charon/400-italic.css';\n\n:root {\n  --font-heading: 'Pliant Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Commissioner Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Iosevka Charon', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 3, "tier": "bold", "score": 0.848, "roles": {"heading": "Cormorant", "body": "Reddit Sans", "mono": "Reddit Mono"}, "why": "Reddit Sans is the friendliest body here; Cormorant only suits the landing page.", "pros": ["clear contrast: serif/old style garalde heading over sans/humanist body", "similar letter proportions"], "cons": ["x-heights differ (0.75); set heading/body sizes deliberately"], "kb": 222.1, "x_height_ratio": 0.75, "url": "https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Reddit+Sans:ital,wght@0,200..900;1,200..900&family=Reddit+Mono:wght@200..900&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=Reddit+Sans:ital,wght@0,200..900;1,200..900&amp;family=Reddit+Mono:wght@200..900&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Cormorant', Georgia, 'Times New Roman', serif;\n  --font-body: 'Reddit Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Reddit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Cormorant, Reddit_Sans, Reddit_Mono } from 'next/font/google';\n\nexport const headingFont = Cormorant({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Reddit_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Reddit_Mono({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Cormorant', Georgia, 'Times New Roman', serif;\n  --font-sans: 'Reddit Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Reddit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Cormorant', Georgia, 'Times New Roman', serif],\n  sans: ['Reddit Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Reddit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/cormorant @fontsource-variable/reddit-sans @fontsource-variable/reddit-mono\n\nimport '@fontsource-variable/cormorant';\nimport '@fontsource-variable/cormorant/wght-italic.css';\nimport '@fontsource-variable/reddit-sans';\nimport '@fontsource-variable/reddit-sans/wght-italic.css';\nimport '@fontsource-variable/reddit-mono';\n\n:root {\n  --font-heading: 'Cormorant Variable', Georgia, 'Times New Roman', serif;\n  --font-body: 'Reddit Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Reddit Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 4, "tier": "distinctive", "score": 0.884, "roles": {"heading": "Commissioner", "body": "Zalando Sans", "mono": "Source Code Pro"}, "why": "Compact headings, sturdy body, distinct slashed zero for measurements.", "pros": ["matching x-heights (0.97)"], "cons": ["same category with only moderate difference"], "kb": 288.1, "x_height_ratio": 0.97, "url": "https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&amp;family=Zalando+Sans:ital,wght@0,200..900;1,200..900&amp;family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Commissioner, Zalando_Sans, Source_Code_Pro } from 'next/font/google';\n\nexport const headingFont = Commissioner({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Zalando_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Source_Code_Pro({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/commissioner @fontsource-variable/zalando-sans @fontsource-variable/source-code-pro\n\nimport '@fontsource-variable/commissioner';\nimport '@fontsource-variable/zalando-sans';\nimport '@fontsource-variable/zalando-sans/wght-italic.css';\nimport '@fontsource-variable/source-code-pro';\nimport '@fontsource-variable/source-code-pro/wght-italic.css';\n\n:root {\n  --font-heading: 'Commissioner Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Zalando Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Source Code Pro Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 5, "tier": "bold", "score": 0.85, "roles": {"heading": "Exo", "body": "Exo", "mono": "Azeret Mono"}, "why": "The most futuristic option; squared bowls fit the neon direction but tire in paragraphs.", "pros": ["single family: hierarchy comes from size and weight"], "cons": [], "kb": 87.4, "x_height_ratio": 1.0, "url": "https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&amp;family=Azeret+Mono:ital,wght@0,100..900;1,100..900&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Exo', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Exo', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }", "Next.js": "// app/fonts.ts\nimport { Exo, Azeret_Mono } from 'next/font/google';\n\nexport const headingFont = Exo({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const monoFont = Azeret_Mono({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Exo', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Exo', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Exo', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Exo', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/exo @fontsource-variable/azeret-mono\n\nimport '@fontsource-variable/exo';\nimport '@fontsource-variable/exo/wght-italic.css';\nimport '@fontsource-variable/azeret-mono';\nimport '@fontsource-variable/azeret-mono/wght-italic.css';\n\n:root {\n  --font-heading: 'Exo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Exo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Azeret Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 6, "tier": "distinctive", "score": 0.905, "roles": {"heading": "IBM Plex Sans Condensed", "body": "IBM Plex Sans", "mono": "IBM Plex Mono"}, "why": "Clinical and precise; best if the doctor report leads.", "pros": ["superfamily: designed to work together", "matching x-heights (1.0)"], "cons": [], "kb": 160.9, "x_height_ratio": 1.0, "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { IBM_Plex_Sans_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';\n\nexport const headingFont = IBM_Plex_Sans_Condensed({ weight: ['300', '400', '500', '600', '700'], style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = IBM_Plex_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-body' });\nexport const monoFont = IBM_Plex_Mono({ weight: ['300', '400', '500', '600', '700'], style: ['normal', 'italic'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource/ibm-plex-sans-condensed @fontsource-variable/ibm-plex-sans @fontsource/ibm-plex-mono\n\nimport '@fontsource/ibm-plex-sans-condensed/400.css';\nimport '@fontsource/ibm-plex-sans-condensed/500.css';\nimport '@fontsource/ibm-plex-sans-condensed/600.css';\nimport '@fontsource/ibm-plex-sans-condensed/700.css';\nimport '@fontsource/ibm-plex-sans-condensed/400-italic.css';\nimport '@fontsource-variable/ibm-plex-sans';\nimport '@fontsource-variable/ibm-plex-sans/wght-italic.css';\nimport '@fontsource/ibm-plex-mono/400.css';\nimport '@fontsource/ibm-plex-mono/500.css';\nimport '@fontsource/ibm-plex-mono/600.css';\nimport '@fontsource/ibm-plex-mono/700.css';\nimport '@fontsource/ibm-plex-mono/400-italic.css';\n\n:root {\n  --font-heading: 'IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 7, "tier": "safe", "score": 0.869, "roles": {"heading": "Merriweather Sans", "body": "Merriweather Sans", "mono": "JetBrains Mono"}, "why": "Very legible at small sizes, slightly heavy.", "pros": ["single family: hierarchy comes from size and weight"], "cons": [], "kb": 123.8, "x_height_ratio": 1.0, "url": "https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Merriweather_Sans, JetBrains_Mono } from 'next/font/google';\n\nexport const headingFont = Merriweather_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const monoFont = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Merriweather Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/merriweather-sans @fontsource-variable/jetbrains-mono\n\nimport '@fontsource-variable/merriweather-sans';\nimport '@fontsource-variable/merriweather-sans/wght-italic.css';\nimport '@fontsource-variable/jetbrains-mono';\nimport '@fontsource-variable/jetbrains-mono/wght-italic.css';\n\n:root {\n  --font-heading: 'Merriweather Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Merriweather Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 8, "tier": "safe", "score": 0.896, "roles": {"heading": "Gelasio", "body": "Instrument Sans", "mono": "Lilex"}, "why": "Serif headline adds gravity and trust for a landing page.", "pros": ["clear contrast: serif/transitional heading over sans/geometric body", "matching x-heights (0.95)", "similar letter proportions"], "cons": [], "kb": 208.5, "x_height_ratio": 0.95, "url": "https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lilex:ital,wght@0,100..700;1,100..700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Lilex:ital,wght@0,100..700;1,100..700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Gelasio', Georgia, 'Times New Roman', serif;\n  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Gelasio, Instrument_Sans, Lilex } from 'next/font/google';\n\nexport const headingFont = Gelasio({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Instrument_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Lilex({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Gelasio', Georgia, 'Times New Roman', serif;\n  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Gelasio', Georgia, 'Times New Roman', serif],\n  sans: ['Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/gelasio @fontsource-variable/instrument-sans @fontsource-variable/lilex\n\nimport '@fontsource-variable/gelasio';\nimport '@fontsource-variable/gelasio/wght-italic.css';\nimport '@fontsource-variable/instrument-sans';\nimport '@fontsource-variable/instrument-sans/wght-italic.css';\nimport '@fontsource-variable/lilex';\nimport '@fontsource-variable/lilex/wght-italic.css';\n\n:root {\n  --font-heading: 'Gelasio Variable', Georgia, 'Times New Roman', serif;\n  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 9, "tier": "distinctive", "score": 0.885, "roles": {"heading": "Inter Tight", "body": "Encode Sans", "mono": "Roboto Mono"}, "why": "Neutral and tight, close to mainstream product UI.", "pros": ["matching x-heights (1.01)"], "cons": ["same category with only moderate difference"], "kb": 223.9, "x_height_ratio": 1.01, "url": "https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Encode+Sans:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&amp;family=Encode+Sans:wght@100..900&amp;family=Roboto+Mono:ital,wght@0,100..700;1,100..700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Encode Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Inter_Tight, Encode_Sans, Roboto_Mono } from 'next/font/google';\n\nexport const headingFont = Inter_Tight({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Encode_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Roboto_Mono({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-sans: 'Encode Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  sans: ['Encode Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/inter-tight @fontsource-variable/encode-sans @fontsource-variable/roboto-mono\n\nimport '@fontsource-variable/inter-tight';\nimport '@fontsource-variable/inter-tight/wght-italic.css';\nimport '@fontsource-variable/encode-sans';\nimport '@fontsource-variable/roboto-mono';\nimport '@fontsource-variable/roboto-mono/wght-italic.css';\n\n:root {\n  --font-heading: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-body: 'Encode Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Roboto Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}, {"rank": 10, "tier": "bold", "score": 0.861, "roles": {"heading": "Libre Bodoni", "body": "Instrument Sans", "mono": "Lilex"}, "why": "High contrast and dramatic, for campaign use only.", "pros": ["clear contrast: serif/didone heading over sans/geometric body", "similar letter proportions"], "cons": [], "kb": 191.5, "x_height_ratio": 0.88, "url": "https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Lilex:ital,wght@0,100..700;1,100..700&display=swap", "snippets": {"HTML": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Lilex:ital,wght@0,100..700;1,100..700&amp;display=swap\" rel=\"stylesheet\">", "CSS": ":root {\n  --font-heading: 'Libre Bodoni', Georgia, 'Times New Roman', serif;\n  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\nbody { font-family: var(--font-body); }\nh1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }\ncode, pre, kbd { font-family: var(--font-mono); }\ntable, .numeric { font-variant-numeric: tabular-nums; }", "Next.js": "// app/fonts.ts\nimport { Libre_Bodoni, Instrument_Sans, Lilex } from 'next/font/google';\n\nexport const headingFont = Libre_Bodoni({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-heading' });\nexport const bodyFont = Instrument_Sans({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-body' });\nexport const monoFont = Lilex({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', variable: '--font-mono' });\n\n// app/layout.tsx\n<html className={[headingFont.variable, bodyFont.variable, monoFont.variable].join(' ')}>", "Tailwind": "/* Tailwind v4 — in your main CSS */\n@theme {\n  --font-heading: 'Libre Bodoni', Georgia, 'Times New Roman', serif;\n  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n// Tailwind v3 — tailwind.config.js\ntheme: { extend: { fontFamily: {\n  heading: ['Libre Bodoni', Georgia, 'Times New Roman', serif],\n  sans: ['Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif],\n  mono: ['Lilex', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace],\n} } }", "Self-host": "# self-hosted, no requests to Google (good for GDPR)\nnpm install @fontsource-variable/libre-bodoni @fontsource-variable/instrument-sans @fontsource-variable/lilex\n\nimport '@fontsource-variable/libre-bodoni';\nimport '@fontsource-variable/libre-bodoni/wght-italic.css';\nimport '@fontsource-variable/instrument-sans';\nimport '@fontsource-variable/instrument-sans/wght-italic.css';\nimport '@fontsource-variable/lilex';\nimport '@fontsource-variable/lilex/wght-italic.css';\n\n:root {\n  --font-heading: 'Libre Bodoni Variable', Georgia, 'Times New Roman', serif;\n  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --font-mono: 'Lilex Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}"}}], "fonts": {"Google Sans": {"family": "Google Sans", "designer": "Google", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/geometric", "summary": "sans geometric · large x-height · monoline contrast · closed aperture · normal · competent, business, calm · variable (GRAD -50–200 opsz 17–18 wght 400–700) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "large", "width": "normal", "regular_weight": "normal", "contrast": "monoline", "aperture": "closed"}, "moods": ["competent", "business", "calm", "innovative"], "variable": true, "axes": ["GRAD", "opsz", "wght"], "weights": [400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "proportional", "oldstyle": false, "small_caps": true, "stylistic_sets": 9, "kb": 123.9, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Iosevka Charon Mono": {"family": "Iosevka Charon Mono", "designer": "Juliette Pluto", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · large x-height · monoline contrast · closed aperture · narrow · calm, business, rugged · weights 300,400,500,700 · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "large", "width": "narrow", "regular_weight": "light", "contrast": "monoline", "aperture": "closed"}, "moods": ["calm", "business", "rugged", "futuristic"], "variable": false, "axes": [], "weights": [300, 400, 500, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 0, "kb": 34.4, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Pliant": {"family": "Pliant", "designer": "Non Foundry, Jona Saucedo", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/geometric", "summary": "sans geometric · large x-height · low contrast · closed aperture · wide · calm, competent, business · variable (wdth 100–125 wght 100–900) · italic · covers ro,pl,tr,cyrillic,greek", "descriptors": {"x_height": "large", "width": "wide", "regular_weight": "very dark", "contrast": "low", "aperture": "closed"}, "moods": ["calm", "competent", "business", "loud"], "variable": true, "axes": ["wdth", "wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "cyrillic", "greek"], "tabular": false, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 1, "kb": 50.9, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Commissioner": {"family": "Commissioner", "designer": "Kostas Bartsokas", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/humanist", "summary": "sans humanist · medium x-height · monoline contrast · open aperture · normal · calm, business, loud · variable (FLAR 0–100 VOLM 0–100 slnt -12–0 wght 100–900) · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "medium", "width": "normal", "regular_weight": "normal", "contrast": "monoline", "aperture": "open"}, "moods": ["calm", "business", "loud", "competent"], "variable": true, "axes": ["FLAR", "VOLM", "slnt", "wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": false, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 2, "kb": 129.0, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Iosevka Charon": {"family": "Iosevka Charon", "designer": "Juliette Pluto", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "sans neo grotesque · large x-height · monoline contrast · closed aperture · normal · calm, business, rugged · weights 300,400,500,700 · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "large", "width": "normal", "regular_weight": "light", "contrast": "monoline", "aperture": "closed"}, "moods": ["calm", "business", "rugged", "futuristic"], "variable": false, "axes": [], "weights": [300, 400, 500, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 0, "kb": 28.4, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Cormorant": {"family": "Cormorant", "designer": "Christian Thalmann", "license": "OFL", "category": "SERIF", "group": "serif", "class": "serif/old style garalde", "summary": "serif old style garalde · very small x-height · high contrast · open aperture · condensed · vintage, sincere, fancy · variable (wght 300–700) · italic · covers ro,pl,tr,vi,cyrillic", "descriptors": {"x_height": "very small", "width": "condensed", "regular_weight": "very light", "contrast": "high", "aperture": "open"}, "moods": ["vintage", "sincere", "fancy", "competent"], "variable": true, "axes": ["wght"], "weights": [300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic"], "tabular": true, "default_figures": "proportional", "oldstyle": true, "small_caps": true, "stylistic_sets": 12, "kb": 94.9, "overused": false, "fallback": "Georgia, 'Times New Roman', serif", "heading_weight": 700}, "Reddit Sans": {"family": "Reddit Sans", "designer": "Stephen Hutchings, OrangeRed", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/humanist", "summary": "sans humanist · large x-height · monoline contrast · open aperture · normal · competent, business, calm · variable (wght 200–900) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "large", "width": "normal", "regular_weight": "normal", "contrast": "monoline", "aperture": "open"}, "moods": ["competent", "business", "calm", "loud"], "variable": true, "axes": ["wght"], "weights": [200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "proportional", "oldstyle": true, "small_caps": false, "stylistic_sets": 4, "kb": 71.0, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Reddit Mono": {"family": "Reddit Mono", "designer": "Stephen Hutchings, OrangeRed", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · large x-height · monoline contrast · open aperture · extended · loud, competent, stiff · variable (wght 200–900) · covers ro,pl,tr,vi", "descriptors": {"x_height": "large", "width": "extended", "regular_weight": "normal", "contrast": "monoline", "aperture": "open"}, "moods": ["loud", "competent", "stiff", "calm"], "variable": true, "axes": ["wght"], "weights": [200, 300, 400, 500, 600, 700, 800, 900], "italic": false, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 4, "kb": 56.2, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Zalando Sans": {"family": "Zalando Sans", "designer": "Jakob Ekelund, KH Type, Zalando", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/neo grotesque", "summary": "sans neo grotesque · large x-height · monoline contrast · closed aperture · normal · calm, competent, business · variable (wdth 75–125 wght 200–900) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "large", "width": "normal", "regular_weight": "dark", "contrast": "monoline", "aperture": "closed"}, "moods": ["calm", "competent", "business", "stiff"], "variable": true, "axes": ["wdth", "wght"], "weights": [200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 3, "kb": 120.9, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Source Code Pro": {"family": "Source Code Pro", "designer": "Paul D. Hunt", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · small x-height · monoline contrast · open aperture · extended · competent, stiff, calm · variable (wght 200–900) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "small", "width": "extended", "regular_weight": "normal", "contrast": "monoline", "aperture": "open"}, "moods": ["competent", "stiff", "calm", "loud"], "variable": true, "axes": ["wght"], "weights": [200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 7, "kb": 38.2, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Exo": {"family": "Exo", "designer": "Natanael Gama, Robin Mientjes", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/superellipse", "summary": "sans superellipse · very large x-height · monoline contrast · open aperture · normal · futuristic, loud, stiff · variable (wght 100–900) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "very large", "width": "normal", "regular_weight": "light", "contrast": "monoline", "aperture": "open"}, "moods": ["futuristic", "loud", "stiff", "competent"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": false, "default_figures": "proportional", "oldstyle": false, "small_caps": true, "stylistic_sets": 0, "kb": 45.4, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Azeret Mono": {"family": "Azeret Mono", "designer": "Displaay, Martin Vácha", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · very large x-height · monoline contrast · closed aperture · extended · loud, competent, stiff · variable (wght 100–900) · italic · covers ro,pl,tr", "descriptors": {"x_height": "very large", "width": "extended", "regular_weight": "very dark", "contrast": "monoline", "aperture": "closed"}, "moods": ["loud", "competent", "stiff", "business"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr"], "tabular": true, "default_figures": "tabular", "oldstyle": false, "small_caps": false, "stylistic_sets": 16, "kb": 42.0, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "IBM Plex Sans Condensed": {"family": "IBM Plex Sans Condensed", "designer": "Mike Abbink, Bold Monday", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/neo grotesque", "summary": "sans neo grotesque · large x-height · monoline contrast · medium aperture · condensed · competent, business, calm · weights 100,200,300,400,500,600,700 · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "large", "width": "condensed", "regular_weight": "light", "contrast": "monoline", "aperture": "medium"}, "moods": ["competent", "business", "calm", "rugged"], "variable": false, "axes": [], "weights": [100, 200, 300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "tabular", "oldstyle": false, "small_caps": false, "stylistic_sets": 5, "kb": 31.3, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "IBM Plex Sans": {"family": "IBM Plex Sans", "designer": "Mike Abbink, Bold Monday", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/neo grotesque", "summary": "sans neo grotesque · large x-height · monoline contrast · medium aperture · normal · calm, business, competent · variable (wdth 75–100 wght 100–700) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "large", "width": "normal", "regular_weight": "light", "contrast": "monoline", "aperture": "medium"}, "moods": ["calm", "business", "competent", "loud"], "variable": true, "axes": ["wdth", "wght"], "weights": [100, 200, 300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 6, "kb": 105.5, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "IBM Plex Mono": {"family": "IBM Plex Mono", "designer": "Mike Abbink, Bold Monday", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · large x-height · monoline contrast · medium aperture · extended · calm, rugged, business · weights 100,200,300,400,500,600,700 · italic · covers ro,pl,tr,vi,cyrillic", "descriptors": {"x_height": "large", "width": "extended", "regular_weight": "light", "contrast": "monoline", "aperture": "medium"}, "moods": ["calm", "rugged", "business", "futuristic"], "variable": false, "axes": [], "weights": [100, 200, 300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic"], "tabular": true, "default_figures": "tabular", "oldstyle": false, "small_caps": false, "stylistic_sets": 5, "kb": 24.1, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Merriweather Sans": {"family": "Merriweather Sans", "designer": "Sorkin Type", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/humanist", "summary": "sans humanist · very large x-height · low contrast · open aperture · wide · business, competent, calm · variable (wght 300–800) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "very large", "width": "wide", "regular_weight": "very dark", "contrast": "low", "aperture": "open"}, "moods": ["business", "competent", "calm", "sincere"], "variable": true, "axes": ["wght"], "weights": [300, 400, 500, 600, 700, 800], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "proportional", "oldstyle": true, "small_caps": true, "stylistic_sets": 0, "kb": 71.4, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "JetBrains Mono": {"family": "JetBrains Mono", "designer": "JetBrains, Philipp Nurullin, Konstantin Bulenkov", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · very large x-height · monoline contrast · closed aperture · extended · competent, stiff, calm · variable (wght 100–800) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "very large", "width": "extended", "regular_weight": "dark", "contrast": "monoline", "aperture": "closed"}, "moods": ["competent", "stiff", "calm", "vintage"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": false, "small_caps": false, "stylistic_sets": 0, "kb": 52.4, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Gelasio": {"family": "Gelasio", "designer": "Eben Sorkin", "license": "OFL", "category": "SERIF", "group": "serif", "class": "serif/transitional", "summary": "serif transitional · small x-height · medium contrast · medium aperture · narrow · business, competent, calm · variable (wght 400–700) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "small", "width": "narrow", "regular_weight": "dark", "contrast": "medium", "aperture": "medium"}, "moods": ["business", "competent", "calm", "sincere"], "variable": true, "axes": ["wght"], "weights": [400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "proportional", "oldstyle": true, "small_caps": false, "stylistic_sets": 0, "kb": 52.2, "overused": false, "fallback": "Georgia, 'Times New Roman', serif", "heading_weight": 700}, "Instrument Sans": {"family": "Instrument Sans", "designer": "Rodrigo Fuenzalida, Jordan Egstad", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/geometric", "summary": "sans geometric · medium x-height · monoline contrast · medium aperture · normal · business, competent, calm · variable (wdth 75–100 wght 400–700) · italic · covers ro,pl,tr", "descriptors": {"x_height": "medium", "width": "normal", "regular_weight": "light", "contrast": "monoline", "aperture": "medium"}, "moods": ["business", "competent", "calm", "sincere"], "variable": true, "axes": ["wdth", "wght"], "weights": [400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr"], "tabular": true, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 12, "kb": 98.3, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Lilex": {"family": "Lilex", "designer": "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Mikhael Khrustik", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · large x-height · monoline contrast · medium aperture · extended · stiff, competent, calm · variable (wght 100–700) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "large", "width": "extended", "regular_weight": "light", "contrast": "monoline", "aperture": "medium"}, "moods": ["stiff", "competent", "calm", "business"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": true, "small_caps": false, "stylistic_sets": 4, "kb": 58.0, "overused": false, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Inter Tight": {"family": "Inter Tight", "designer": "Rasmus Andersson", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/neo grotesque", "summary": "sans neo grotesque · very large x-height · monoline contrast · medium aperture · narrow · competent, calm, business · variable (wght 100–900) · italic · covers ro,pl,tr,vi,cyrillic,greek", "descriptors": {"x_height": "very large", "width": "narrow", "regular_weight": "normal", "contrast": "monoline", "aperture": "medium"}, "moods": ["competent", "calm", "business", "loud"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 5, "kb": 93.2, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Encode Sans": {"family": "Encode Sans", "designer": "Impallari Type, Andres Torresi, Jacques Le Bailly", "license": "OFL", "category": "SANS_SERIF", "group": "sans", "class": "sans/humanist", "summary": "sans humanist · very large x-height · low contrast · open aperture · narrow · calm, business, competent · variable (wdth 75–125 wght 100–900) · covers ro,pl,tr,vi", "descriptors": {"x_height": "very large", "width": "narrow", "regular_weight": "light", "contrast": "low", "aperture": "open"}, "moods": ["calm", "business", "competent", "loud"], "variable": true, "axes": ["wdth", "wght"], "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "italic": false, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": true, "default_figures": "proportional", "oldstyle": true, "small_caps": true, "stylistic_sets": 0, "kb": 78.3, "overused": false, "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading_weight": 700}, "Roboto Mono": {"family": "Roboto Mono", "designer": "Christian Robertson", "license": "OFL", "category": "MONOSPACE", "group": "mono", "class": "monospace", "summary": "monospace monospace · large x-height · monoline contrast · closed aperture · extended · competent, stiff, calm · variable (wght 100–700) · italic · covers ro,pl,tr,vi,cyrillic,greek · OVERUSED", "descriptors": {"x_height": "large", "width": "extended", "regular_weight": "dark", "contrast": "monoline", "aperture": "closed"}, "moods": ["competent", "stiff", "calm", "business"], "variable": true, "axes": ["wght"], "weights": [100, 200, 300, 400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi", "cyrillic", "greek"], "tabular": true, "default_figures": "tabular", "oldstyle": false, "small_caps": true, "stylistic_sets": 0, "kb": 52.4, "overused": true, "fallback": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "heading_weight": 700}, "Libre Bodoni": {"family": "Libre Bodoni", "designer": "Pablo Impallari, Rodrigo Fuenzalida", "license": "OFL", "category": "SERIF", "group": "serif", "class": "serif/didone", "summary": "serif didone · very small x-height · very high contrast · closed aperture · normal · vintage, competent, calm · variable (wght 400–700) · italic · covers ro,pl,tr,vi", "descriptors": {"x_height": "very small", "width": "normal", "regular_weight": "very dark", "contrast": "very high", "aperture": "closed"}, "moods": ["vintage", "competent", "calm", "fancy"], "variable": true, "axes": ["wght"], "weights": [400, 500, 600, 700], "italic": true, "languages": ["ro", "de", "fr", "es", "pl", "cs", "hu", "tr", "vi"], "tabular": false, "default_figures": "proportional", "oldstyle": false, "small_caps": false, "stylistic_sets": 0, "kb": 35.2, "overused": false, "fallback": "Georgia, 'Times New Roman', serif", "heading_weight": 700}}, "dropped": [{"shortlist_rank": "1:1", "heading": "Encode Sans SC", "body": "Encode Sans", "reason": "small caps headings strain in long Romanian titles"}, {"shortlist_rank": "1:8", "heading": "Besley", "body": "Radio Canada", "reason": "slab feels like print"}, {"shortlist_rank": "1:9", "heading": "Playfair Display", "body": "Radio Canada", "reason": "overused and editorial"}, {"shortlist_rank": "1:14", "heading": "Roboto", "body": "Merriweather Sans", "reason": "overused"}, {"shortlist_rank": "1:15", "heading": "PT Sans", "body": "Titillium Web", "reason": "fonts too alike"}, {"shortlist_rank": "1:16", "heading": "Fira Sans", "body": "Titillium Web", "reason": "fonts too alike"}], "mode": "google"};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const C = D.copy, F = D.fonts, P = D.pairings;
+const byRank = Object.fromEntries(P.map(p => [p.rank, p]));
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem("fa:" + D.title + ":" + k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("fa:" + D.title + ":" + k, JSON.stringify(v)); } catch(e){} }
+};
+const state = { sel: P[0].rank, swap: false, tab: "context", filter: "all",
+  stars: new Set(store.get("stars", [])), apply: store.get("apply", null), headline: null };
+
+function stack(name){ const f = F[name]; return f ? `'${name}', ${f.fallback}` : "inherit"; }
+function vars(roles, swap){
+  const h = swap ? roles.body : roles.heading, b = swap ? roles.heading : roles.body;
+  const hw = F[h] ? F[h].heading_weight : 700;
+  return `--fh:${stack(h)};--fb:${stack(b)};--fm:${roles.mono ? stack(roles.mono) : "ui-monospace,monospace"};--hw:${hw}`;
+}
+function names(roles){ return [roles.heading, roles.body, roles.mono].filter(Boolean).join(" / "); }
+function headline(){ return state.headline ? esc(state.headline) : C.headline; }
+function firstNumber(){ return (C.numbers || "1,284.50").trim().split(/\s{2,}|\s(?=[+−-])/)[0]; }
+
+function mock(p, compact, swap){
+  const r = p.roles;
+  const side = compact ? `
+      <div class="m-card"><div class="m-label">${C.label}</div><div class="m-stat">${firstNumber()}</div><span class="m-delta">${C.delta}</span></div>` : `
+      <div class="m-card"><div class="m-label">${C.label}</div><div class="m-stat">${firstNumber()}</div><span class="m-delta">${C.delta}</span>
+        <table class="m-table" style="margin-top:14px"><tr>${C.table_head.map(h => `<th>${h}</th>`).join("")}</tr>
+        ${C.table_rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>
+      <div class="m-card" style="display:flex;flex-direction:column;gap:12px">
+        <label class="m-field"><span>${C.field_label}</span><div class="m-input">${C.field_value}</div></label>
+        <div class="m-check">☑ ${C.check}</div>
+        <button class="m-btn" style="align-self:flex-start">${C.button}</button></div>
+      ${r.mono ? `<pre class="m-code">${esc(C.code)}</pre>` : ""}`;
+  return `<div class="mock${compact ? " compact" : ""}" style="${vars(r, swap)}">
+    <div class="m-eyebrow" contenteditable spellcheck="false">${C.eyebrow}</div>
+    <h1 class="m-h1 js-headline" contenteditable spellcheck="false">${headline()}</h1>
+    <p class="m-lede" contenteditable spellcheck="false">${C.subhead}</p>
+    ${compact ? "" : `<div class="m-actions"><button class="m-btn">${C.button}</button><button class="m-btn ghost">${C.button2}</button></div>`}
+    <div class="m-cols">
+      <article class="m-article" contenteditable spellcheck="false">
+        ${compact ? "" : `<h2>${C.h2}</h2>`}
+        <p>${C.paragraph}</p>
+        ${compact ? "" : `<blockquote>${C.quote}</blockquote><p>${C.paragraph2}</p><h3>${C.h3}</h3><p>${C.paragraph3 || C.paragraph2}</p>`}
+        ${C.lang_sample ? `<p class="m-lang">${esc(C.lang_sample)}</p>` : ""}
+      </article>
+      <aside class="m-side">${side}</aside>
+    </div></div>`;
+}
+
+/* ---------- header ---------- */
+function header(){
+  $("#t-title").textContent = "· " + D.title;
+  const b = D.brief, chips = [];
+  (b.moods || []).forEach(m => chips.push(m));
+  (b.lang || []).forEach(l => chips.push("covers " + l));
+  if (b.context) chips.push(b.context);
+  $("#brief-chips").innerHTML = chips.map(c => `<span class="chip">${esc(c)}</span>`).join("");
+}
+
+/* ---------- recommendation ---------- */
+function rec(){
+  const p = P[0];
+  $("#rec").innerHTML = `${mock(p, true)}
+    <div class="rec-why"><div class="k">Recommended</div>
+      <h3>${esc(names(p.roles))}</h3>
+      ${p.why ? `<p>${esc(p.why)}</p>` : ""}
+      <ul class="pc">${p.pros.map(x => `<li class="pro">${esc(x)}</li>`).join("")}${p.cons.map(x => `<li class="con">${esc(x)}</li>`).join("")}</ul>
+      <p class="note" style="margin-top:14px">${p.kb ? `~${Math.round(p.kb)} KB of fonts (estimate) · ` : ""}${esc(p.tier)}</p>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" data-open="${p.rank}">See it in detail</button>
+      <button class="btn" data-apply="${p.rank}">Copy “apply” message</button></div></div>`;
+}
+
+/* ---------- grid ---------- */
+function grid(){
+  const tiers = ["all", ...new Set(P.map(p => p.tier).filter(Boolean))];
+  $("#filters").innerHTML = tiers.map(t => `<button class="btn ${state.filter === t ? "on" : ""}" data-filter="${t}">${t === "all" ? "All " + P.length : t}</button>`).join("");
+  $("#grid").innerHTML = P.filter(p => state.filter === "all" || p.tier === state.filter).map(p => `
+    <div class="thumb ${p.rank === state.sel ? "sel" : ""}" style="${vars(p.roles)}" data-open="${p.rank}" role="button" tabindex="0"
+         aria-label="Pairing ${p.rank}: ${esc(names(p.roles))}">
+      <button class="star ${state.stars.has(p.rank) ? "on" : ""}" data-star="${p.rank}" aria-label="Shortlist">${state.stars.has(p.rank) ? "★" : "☆"}</button>
+      ${p.rank === P[0].rank ? `<span class="top-pick">Top pick</span>` : ""}
+      <div class="t-aa">Aa</div>
+      <div class="t-h js-headline">${headline()}</div>
+      <div class="t-b">${C.paragraph.replace(/<[^>]+>/g, "")}</div>
+      <div class="t-meta"><b>#${p.rank}</b><span>${esc(p.roles.heading)} / ${esc(p.roles.body)}</span></div>
+      <div class="t-meta" style="padding-top:4px"><span class="tier ${esc(p.tier)}">${esc(p.tier)}</span>${p.roles.mono ? `<span>+ ${esc(p.roles.mono)}</span>` : ""}</div>
+    </div>`).join("");
+}
+
+/* ---------- detail ---------- */
+const WATERFALL = [12, 14, 16, 20, 24, 32, 48, 72];
+const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 .,:;!?¿¡&@#%*()[]{}‘’“”«»–—…€$£";
+const LANG_CHARS = {ro:"ăâîșț ĂÂÎȘȚ", de:"äöüß ÄÖÜ", fr:"àâçéèêëîïôûùüÿœæ", es:"áéíñóúü", pl:"ąćęłńóśźż", cs:"čďěňřšťůž",
+  hu:"őű ŐŰ", tr:"çğıİöşü", vi:"ăâđêôơư ạảấầẩẫậ", cyrillic:"АБВГДЕЖЗ абвгдежз", greek:"ΑΒΓΔΕ αβγδε"};
+
+function fontPanel(name, role){
+  const f = F[name]; if (!f) return "";
+  const st = `font-family:${stack(name)}`;
+  const sample = role === "mono" ? "const sum = (a, b) => a + b; // 0O1lI" : (C.lang_sample || "The quick brown fox jumps over the lazy dog");
+  const langs = (D.brief.lang || []).map(l => LANG_CHARS[l]).filter(Boolean).join("  ");
+  const d = f.descriptors || {};
+  const chips = [f.class, d.x_height && d.x_height + " x-height", d.contrast && d.contrast + " contrast",
+    d.aperture && d.aperture + " aperture", d.width, f.variable ? "variable" : f.weights.length + " weights",
+    f.italic ? "italic" : null, f.tabular ? "tabular figures" : null, f.small_caps ? "small caps" : null,
+    f.oldstyle ? "old-style figures" : null, f.overused ? "very common choice" : null].filter(Boolean);
+  return `<div class="fp">
+    <div class="fp-head"><div class="fp-role">${role}</div><div class="fp-name" style="${st};font-weight:${role === "heading" ? f.heading_weight : 400}">${esc(name)}</div>
+      <div class="fp-meta">${esc(f.designer || "")}${f.license ? " · " + esc(f.license) : ""}${f.kb ? " · ~" + Math.round(f.kb) + " KB" : ""}</div></div>
+    <div class="fp-chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <h4>Sizes</h4>
+    ${WATERFALL.map(s => `<div class="row"><div class="k">${s}px</div><div class="v" style="${st};font-size:${s}px;line-height:1.25" contenteditable spellcheck="false">${esc(sample)}</div></div>`).join("")}
+    <h4>Weights${f.italic ? " & italic" : ""}</h4>
+    <div class="weights" style="${st}">${f.weights.map(w => `<div style="font-weight:${w}">Hamburg<small>${w}</small></div>`).join("")}
+      ${f.italic ? f.weights.filter(w => w === 400 || w === 700 || f.weights.length < 3).map(w => `<div style="font-weight:${w};font-style:italic">Hamburg<small>${w} italic</small></div>`).join("") : `<div class="missing">no italic — emphasis must use weight or color</div>`}
+      ${Math.max(...f.weights) < 600 && role !== "mono" ? `<div class="missing">no bold — max weight ${Math.max(...f.weights)}</div>` : ""}</div>
+    ${f.all_weights && f.all_weights.length > f.weights.length ? `<p class="note">Embedded here: ${f.weights.join(", ")}. The full family also has ${f.all_weights.filter(w => !f.weights.includes(w)).join(", ")}.</p>` : ""}
+    <h4>Characters</h4>
+    <div class="charset" style="${st}">${esc(CHARSET)}${langs ? `<br>${esc(langs)}` : ""}</div>
+    <h4>Figures</h4>
+    <div class="row"><div class="k">default</div><div class="v" style="${st};font-size:24px">0123456789 · 1,111.11 · 98,765.40</div></div>
+    ${f.tabular ? `<div class="row"><div class="k">tabular</div><div class="v" style="${st};font-size:24px;font-variant-numeric:tabular-nums">0123456789 · 1,111.11 · 98,765.40</div></div>` : ""}
+    ${f.oldstyle ? `<div class="row"><div class="k">old-style</div><div class="v" style="${st};font-size:24px;font-variant-numeric:oldstyle-nums">0123456789 · 1,111.11 · 98,765.40</div></div>` : ""}
+    ${f.summary ? `<p class="note" style="margin-top:16px">${esc(f.summary)}</p>` : ""}
+  </div>`;
+}
+
+function whyTab(p){
+  const r = p.roles, rows = [];
+  if (p.x_height_ratio) rows.push(["x-height ratio", `${p.x_height_ratio} (heading ÷ body; ~1.0 means they sit evenly)`]);
+  if (p.kb) rows.push(["Download", `~${Math.round(p.kb)} KB gzip for regular styles, latin-ext (estimate; WOFF2 is smaller)`]);
+  if (p.score != null) rows.push(["Score", `${p.score} (${p.tier})`]);
+  return `<div class="tell">
+    <div class="panel"><h3>${esc(names(r))}</h3>${p.why ? `<p>${esc(p.why)}</p>` : ""}
+      <ul class="pc">${p.pros.map(x => `<li class="pro">${esc(x)}</li>`).join("")}${p.cons.map(x => `<li class="con">${esc(x)}</li>`).join("")}</ul></div>
+    <div class="panel"><h3>Numbers</h3>${rows.map(([k, v]) => `<div class="row" style="grid-template-columns:120px 1fr"><div class="k">${k}</div><div>${esc(v)}</div></div>`).join("")}
+      <p class="note" style="margin-top:12px">Roles: ${Object.entries(r).map(([k, v]) => `${k} → <b>${esc(v)}</b>`).join(", ")}</p></div></div>`;
+}
+
+function installTab(p){
+  const keys = Object.keys(p.snippets);
+  const cur = state.inst && keys.includes(state.inst) ? state.inst : keys[0];
+  return `<div class="inst"><div class="inst-tabs">${keys.map(k => `<button class="tab ${k === cur ? "on" : ""}" data-inst="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+    <div><div class="codebox"><button class="btn" data-copycode>Copy</button><pre id="code">${esc(p.snippets[cur])}</pre></div>
+    <p class="note" style="margin-top:10px">Linking to Google Fonts sends visitors’ IP addresses to Google. For EU sites, the <b>Self-host</b> option avoids that.</p></div></div>`;
+}
+
+function detail(){
+  const p = byRank[state.sel];
+  $("#d-title").textContent = `#${p.rank} · ${p.roles.heading} with ${p.roles.body}`;
+  $("#d-names").innerHTML = `<span class="tier ${esc(p.tier)}">${esc(p.tier)}</span> &nbsp;${p.roles.mono ? "code in " + esc(p.roles.mono) : ""}${state.swap ? " · <b>roles swapped (preview only)</b>" : ""}`;
+  $("#d-star").textContent = state.stars.has(p.rank) ? "★ Shortlisted" : "☆ Shortlist";
+  $("#d-swap").classList.toggle("on", state.swap);
+  $$("#d-tabs .tab").forEach(t => t.classList.toggle("on", t.dataset.tab === state.tab));
+  const body = $("#d-body");
+  if (state.tab === "context") body.innerHTML = mock(p, false, state.swap);
+  if (state.tab === "fonts") body.innerHTML = Object.entries(p.roles).map(([role, n]) => fontPanel(n, role)).join("");
+  if (state.tab === "why") body.innerHTML = whyTab(p);
+  if (state.tab === "install") body.innerHTML = installTab(p);
+}
+
+/* ---------- compare ---------- */
+function compare(){
+  const opts = P.map(p => `<option value="${p.rank}">#${p.rank} ${esc(names(p.roles))}</option>`).join("");
+  const a = $("#cmp-a"), b = $("#cmp-b");
+  if (!a.options.length){ a.innerHTML = opts; b.innerHTML = opts; a.value = P[0].rank; b.value = (P[1] || P[0]).rank; }
+  $("#cmp").innerHTML = mock(byRank[+a.value], true) + mock(byRank[+b.value], true);
+}
+
+/* ---------- shortlist + mix ---------- */
+function shortlist(){
+  const ranks = P.map(p => p.rank).filter(r => state.stars.has(r));
+  if (!ranks.includes(state.apply)) state.apply = ranks[0] ?? null;
+  $("#sl-list").innerHTML = ranks.length ? ranks.map(r => `<li><input type="radio" name="apply" value="${r}" ${r === state.apply ? "checked" : ""} aria-label="Apply #${r}">
+      <span><b>#${r}</b> ${esc(names(byRank[r].roles))}</span></li>`).join("")
+    : `<li class="note">Nothing starred yet — use ☆ on any pairing.</li>`;
+  let msg = "";
+  if (ranks.length){
+    const ap = byRank[state.apply];
+    msg = `From the type specimen for ${D.title}: apply pairing #${ap.rank} — ${names(ap.roles)} (headings: ${ap.roles.heading}, body: ${ap.roles.body}${ap.roles.mono ? ", code: " + ap.roles.mono : ""}).`;
+    const others = ranks.filter(r => r !== state.apply);
+    if (others.length) msg += ` Also shortlisted: ${others.map(r => "#" + r + " " + names(byRank[r].roles)).join("; ")}.`;
+  }
+  $("#sl-msg").value = msg;
+  store.set("stars", [...state.stars]); store.set("apply", state.apply);
+}
+function mix(){
+  const all = Object.keys(F), mono = all.filter(n => F[n].group === "mono"), text = all.filter(n => F[n].group !== "mono");
+  const fill = (sel, list, def, none) => { if (!sel.options.length){ sel.innerHTML = (none ? `<option value="">— none —</option>` : "") + list.map(n => `<option>${esc(n)}</option>`).join(""); sel.value = def; } };
+  fill($("#mx-h"), text, P[0].roles.heading); fill($("#mx-b"), text, (P[1] || P[0]).roles.body); fill($("#mx-m"), mono, P[0].roles.mono || "", true);
+  const roles = { heading: $("#mx-h").value, body: $("#mx-b").value, ...( $("#mx-m").value ? { mono: $("#mx-m").value } : {}) };
+  $("#mx-prev").setAttribute("style", vars(roles) + ";padding:18px 22px;margin-bottom:12px");
+  $("#mx-prev").innerHTML = `<div class="m-h1 js-headline" style="font-size:1.9em;margin:0 0 .3em">${headline()}</div><p style="margin:0;font-size:.95em">${C.paragraph}</p>`;
+  $("#mx-msg").value = `From the type specimen for ${D.title}: use ${roles.heading} for headings and ${roles.body} for body text${roles.mono ? `, with ${roles.mono} for code` : ""}. Check the combination with query_fonts.py pair before applying.`;
+}
+
+/* ---------- misc ---------- */
+function alts(){
+  const list = D.dropped || [];
+  if (!list.length){ $("#alts-sec").style.display = "none"; return; }
+  $("#alts").innerHTML = list.map(x => `<li><b>${esc(x.heading)} / ${esc(x.body)}</b><br><span>${esc(x.reason || "not in the final ten")}</span></li>`).join("");
+}
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1600); }
+function copy(text){
+  const done = () => toast("Copied");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+  else fallback();
+  function fallback(){ const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("Select and copy manually"); } t.remove(); }
+}
+function applyMsg(r){ const p = byRank[r]; return `From the type specimen for ${D.title}: apply pairing #${p.rank} — ${names(p.roles)} (headings: ${p.roles.heading}, body: ${p.roles.body}${p.roles.mono ? ", code: " + p.roles.mono : ""}).`; }
+function open(r){ state.sel = r; state.swap = false; grid(); detail(); $("#detail-sec").scrollIntoView({behavior: "smooth", block: "start"}); }
+function toggleStar(r){ state.stars.has(r) ? state.stars.delete(r) : state.stars.add(r); grid(); detail(); shortlist(); }
+function renderAll(){ rec(); grid(); detail(); compare(); shortlist(); mix(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-star],[data-open],[data-filter],[data-apply],[data-inst],[data-copycode],.tab[data-tab]");
+  if (!t) return;
+  if (t.dataset.star){ e.stopPropagation(); toggleStar(+t.dataset.star); return; }
+  if (t.dataset.open) return open(+t.dataset.open);
+  if (t.dataset.filter){ state.filter = t.dataset.filter; return grid(); }
+  if (t.dataset.apply) return copy(applyMsg(+t.dataset.apply));
+  if (t.dataset.inst){ state.inst = t.dataset.inst; return detail(); }
+  if (t.hasAttribute("data-copycode")) return copy($("#code").textContent);
+  if (t.dataset.tab){ state.tab = t.dataset.tab; return detail(); }
+});
+document.addEventListener("keydown", e => { const t = e.target.closest(".thumb"); if (t && (e.key === "Enter" || e.key === " ") && e.target === t){ e.preventDefault(); open(+t.dataset.open); } });
+$("#d-star").onclick = () => toggleStar(state.sel);
+$("#d-swap").onclick = () => { state.swap = !state.swap; state.tab = "context"; detail(); };
+$("#d-compare").onclick = () => { $("#cmp-a").value = state.sel; if (+$("#cmp-b").value === state.sel) $("#cmp-b").value = P.find(p => p.rank !== state.sel).rank; compare(); $("#compare-sec").scrollIntoView({behavior: "smooth"}); };
+$("#d-apply").onclick = () => copy(applyMsg(state.sel));
+$("#cmp-a").onchange = $("#cmp-b").onchange = compare;
+$("#sl-list").onchange = e => { if (e.target.name === "apply"){ state.apply = +e.target.value; shortlist(); } };
+$("#sl-copy").onclick = () => $("#sl-msg").value ? copy($("#sl-msg").value) : toast("Star a pairing first");
+$("#mx-h").onchange = $("#mx-b").onchange = $("#mx-m").onchange = mix;
+$("#mx-copy").onclick = () => copy($("#mx-msg").value);
+$("#size").oninput = e => { document.documentElement.style.setProperty("--base", e.target.value + "px"); $("#size-v").textContent = e.target.value + "px"; };
+$("#theme").onclick = () => { const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light"; $("#theme").textContent = dark ? "Light" : "Dark"; store.set("theme", dark); };
+$("#headline-in").oninput = e => { state.headline = e.target.value.trim() || null; $$(".js-headline").forEach(h => h.innerHTML = headline()); };
+if (store.get("theme", false)) $("#theme").click();
+
+header(); alts(); renderAll();
+$("#foot").innerHTML = `Generated ${esc(D.generated)} by the font-advisor skill · ${P.length} pairings from ${Object.keys(F).length} families · fonts ${D.mode === "embed" ? "embedded (subset)" : "loaded from Google Fonts"}. Font measurements and mood tags come from the google/fonts repository.`;
+document.fonts && document.fonts.ready.then(() => document.body.dataset.fontsReady = "1");
+</script>
+</body>
+</html>

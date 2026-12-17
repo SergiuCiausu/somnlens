@@ -1,0 +1,6 @@
+.env
+node_modules/
+.shots/
+.font-advisor/
+.layout-advisor/
+src/.fontcache/
