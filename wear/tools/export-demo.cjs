@@ -34,7 +34,8 @@ function backVsSide(n) {
 const out = nights.map(n => ({
   id: n.id, date: n.date, span: `${Core.clock(n, 0)}–${Core.clock(n, n.n)}`, simulated: n.source === 'demo',
   scored: n.scored, usable: f(n.usable), minUsable: String(Core.RULE.minUsable),
-  drops: String(n.events.length), lowest: n.min == null ? '–' : `${Math.round(n.min)}%`,
+  // ODI: oxygen drops per hour of good signal, averaged over the night. Nights without a score get none, as in the web app.
+  odi: n.scored ? f(n.odi) : '–', lowest: n.min == null ? '–' : `${Math.round(n.min)}%`,
   backShare: n.share == null ? '–' : `${p0(n.share)}%`, backHours: f(n.hours.spate),
   rateBack: num(n.rate.spate), rateSide: num(n.rate.lateral),
   // Bar lengths only, relative to the larger of the two rates.

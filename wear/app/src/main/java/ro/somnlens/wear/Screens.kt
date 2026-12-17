@@ -49,7 +49,7 @@ fun TodayScreen(n: Night, latest: Boolean, recording: Boolean, onSession: () -> 
     item { Title(if (latest) "Azi" else "Noaptea") }
     item { Note("Noaptea de ${n.date}" + if (n.simulated) "\ndate simulate" else "") }
     if (n.scored) {
-        item { Number(n.drops, "scăderi ale oxigenului", Night6.hot) }
+        item { Number(n.odi, "scăderi pe oră (ODI)", Night6.hot) }
     } else {
         item { Number("Fără scor", "${n.usable} ore utile", Night6.warn, big = false) }
         item { Body("Pentru un scor sunt necesare ${n.minUsable} ore cu semnal bun.") }
@@ -60,7 +60,6 @@ fun TodayScreen(n: Night, latest: Boolean, recording: Boolean, onSession: () -> 
             Kpi(n.backShare, "Timp pe spate", Modifier.weight(1f).fillMaxHeight())
         }
     }
-    if (!n.scored) item { Note("${n.drops} scăderi găsite în semnalul bun") }
     item { Note("SpO₂ estimat, necalibrat\n${n.span}") }
     item { Action(if (recording) "Sesiune în curs" else "Sesiune nouă", "Puls simulat", onSession, selected = recording) }
     item { Action("Poziții", "Pe spate sau pe o parte", onPositions) }
@@ -88,7 +87,7 @@ fun PositionsScreen(n: Night) = Page {
 fun NightsScreen(nights: List<Night>, current: Night, onPick: (Night) -> Unit) = Page {
     item { Title("Nopțile mele") }
     items(nights.asReversed(), key = { it.id }) { n ->
-        Action(n.date, if (n.scored) "${n.drops} scăderi" else "semnal slab", { onPick(n) }, selected = n == current)
+        Action(n.date, if (n.scored) "ODI ${n.odi} pe oră" else "semnal slab", { onPick(n) }, selected = n == current)
     }
 }
 

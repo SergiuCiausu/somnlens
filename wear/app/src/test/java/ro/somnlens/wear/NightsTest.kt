@@ -19,7 +19,7 @@ class NightsTest {
 
     @Test fun latestNightMatchesTheEngine() = with(nights.last()) {
         assertEquals("15 decembrie", date)
-        assertEquals("36", drops)
+        assertEquals("6", odi)
         assertEquals("86%", lowest)
         assertEquals("17%", backShare)
         assertEquals("15", rateBack)
@@ -30,6 +30,7 @@ class NightsTest {
     @Test fun looseSensorNightHasNoScore() {
         val weak = nights.single { !it.scored }
         assertEquals("8 decembrie", weak.date)
+        assertEquals("–", weak.odi)
         assertNull(weak.comparison)
         assertFalse(weak.verdict.isBlank())
     }

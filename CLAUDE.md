@@ -49,6 +49,7 @@ Source: the team's AGENTS.md, WATCH8.md, STARTER_PROMPT.md and exemple-test.json
 
 ### Rules for the watch app
 - **No new medical math in Kotlin.** Night results come from `core.js`, through `wear/tools/export-demo.cjs`. Ask before porting anything.
+- The main number on *Azi* is the **ODI**: oxygen drops per hour of good signal, `n.odi` from `core.js`. It is not the AHI. Never label it as apnea.
 - No diagnosis, AHI, apnea events or alerts. No HRV computed from the average pulse.
 - Simulated data is always marked **DEMO · date simulate** and is never mixed with a real session.
 - Copy the visual identity from `src/v6/style.css`: night colours, Zalando Sans, mountains. Romanian text with diacritics, same wording as the web app.
@@ -75,7 +76,7 @@ Source: the team's AGENTS.md, WATCH8.md, STARTER_PROMPT.md and exemple-test.json
 4. Chest module: firmware without the optical sensor, then BLE to the phone.
 
 ### Open decisions (ask before choosing)
-1. **What replaces the number of oxygen drops on the watch's *Azi* screen for real nights.** It needs SpO₂ every second, which no device in the new plan is known to provide. It stays for the demo nights only.
+1. **What replaces the ODI (oxygen drops per hour) on the watch's *Azi* screen for real nights.** It needs SpO₂ every second, which no device in the new plan is known to provide. It stays for the demo nights only.
 2. **The shared signing key** for `wear/` and `mobile/android`.
 3. **Samsung partner approval** for public release. Developer mode is enough for local tests.
 
