@@ -1,0 +1,10 @@
+{
+  "source": "synthetic",
+  "description": "heartBatch din exemple-test.json. Orele sunt relative la începutul sesiunii, în milisecunde.",
+  "points": [
+    {"tMs": 1000, "bpm": 65, "ibiMs": [930, 910, 940], "ibiStatus": [0, 0, 0]},
+    {"tMs": 2000, "bpm": 66, "ibiMs": null, "ibiStatus": null},
+    {"tMs": 3000, "bpm": 64, "ibiMs": null, "ibiStatus": null}
+  ],
+  "expected": {"pulseCount": 3, "validIbiCount": 3, "countAfterRetry": 3}
+}

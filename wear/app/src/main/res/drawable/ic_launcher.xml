@@ -1,0 +1,7 @@
+<!-- A moon over two ridges, in the night colours of src/v6/style.css -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#14163A" android:pathData="M24,24m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0"/>
+    <path android:fillColor="#F1F1FB" android:pathData="M29,9a8,8 0,1 0,8 11a6.5,6.5 0,0 1,-8 -11z"/>
+    <path android:fillColor="#5B7CFA" android:pathData="M3,35l11,-13 8,9 6,-6 16,12a24,24 0,0 1,-41 -2z"/>
+    <path android:fillColor="#E0568F" android:pathData="M7,41l14,-9 8,5 6,-3 5,7a24,24 0,0 1,-33 0z"/>
+</vector>

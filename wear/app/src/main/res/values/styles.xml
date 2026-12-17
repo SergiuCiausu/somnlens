@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.SomnLens" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowBackground">#080917</item>
+    </style>
+</resources>
