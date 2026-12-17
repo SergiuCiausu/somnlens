@@ -1,5 +1,5 @@
 /* Landing, opening transition, router, phone navigation, presenter keys */
-const FAQ = [['Îmi spune dacă am apnee?', 'Nu. Arată semnale care merită verificate. Diagnosticul îl pune medicul, după o investigație de somn.'], ['De ce nu ajunge media pe noapte?', 'La mulți oameni, respirația se înrăutățește când dorm pe spate. Dacă stai mai puțin pe spate, media scade chiar dacă în fiecare poziție stai mai prost.'], ['Cât de precis este senzorul?', 'Senzorul din prototip nu este calibrat clinic. Scăderile relative sunt mai sigure decât valoarea absolută a saturației. Următorul pas este o noapte în paralel cu un pulsoximetru certificat.'], ['Unde ajung datele mele?', 'Rămân în browserul tău. Le poți exporta sau șterge oricând, din pagina Nopțile mele.'], ['Îmi înregistrează vocea?', 'Nu. Prototipul nu are microfon.'], ['Ce fac dacă rezultatul arată bine, dar sunt obosit?', 'Mergi la medic. O noapte liniștită nu exclude apneea, iar oboseala de peste zi contează.']].map((x, i) => `<details ${i ? '' : 'open'}><summary>${x[0]}${I('plus', 18)}</summary><p>${x[1]}</p></details>`).join('');
+const FAQ = [['Îmi spune dacă am apnee?', 'Nu. Arată semnale care merită verificate. Diagnosticul îl pune medicul, după o investigație de somn.'], ['De ce nu ajunge media pe noapte?', 'La mulți oameni, respirația se înrăutățește când dorm pe spate. Dacă stai mai puțin pe spate, media scade chiar dacă în fiecare poziție stai mai prost.'], ['Cât de precis este senzorul?', 'Senzorul din prototip nu este calibrat clinic. Scăderile relative sunt mai sigure decât valoarea absolută a saturației. Următorul pas este o noapte în paralel cu un pulsoximetru certificat.'], ['Unde ajung datele mele?', 'Rămân în browserul tău. Le poți exporta sau șterge oricând, din pagina Nopțile mele.'], ['Îmi înregistrează vocea?', typeof NightAudio==='undefined'?'Nu. Prototipul nu are microfon.':'Doar dacă pornești analiza audio și activezi salvarea fragmentelor. Le poți asculta și șterge din jurnalul audio.'], ['Ce fac dacă rezultatul arată bine, dar sunt obosit?', 'Mergi la medic. O noapte liniștită nu exclude apneea, iar oboseala de peste zi contează.']].map((x, i) => `<details ${i ? '' : 'open'}><summary>${x[0]}${I('plus', 18)}</summary><p>${x[1]}</p></details>`).join('');
 let landed = false;
 // Four landing layouts (land*.html) share this code. Each slot is filled only if the layout has it.
 function landing() {
@@ -32,7 +32,7 @@ function landing() {
   setTimeout(() => {
     on('.hills canvas', x => Peaks.draw(x, 'day')); L.classList.add('drawn'); on('.end .sky canvas', x => Peaks.draw(x, 'day')); on('.end .ridge', x => ridge(x, b)); if (!q('.pick')) lab();
     on('[data-t]', x => trendChart(x, T, { h: phone.matches ? 250 : +x.dataset.t || 300, notes: false, same: true })); on('[data-l]', x => lanes(x, { ...b, snore: null }, { from: 5400, to: 9000 }));
-    on('[data-cols]', x => backChart(x, D, 270)); on('[data-story]', x => story(x, D, T, a, b));
+    on('[data-cols]', x => backChart(x, D, 270)); on('[data-story]', x => landingStory(x, D, T, a, b));
     on('[data-c]', x => x.innerHTML = `<h4>Raport pentru medic</h4>${bars([[a.short, c.a, 's1'], [b.short, c.b, 's2']])}<ul class="chk"><li>${I('check', 16)}Rate pe poziții, ${D.length} nopți</li><li>${I('check', 16)}Ore cu semnal bun</li><li>${I('check', 16)}Limitele metodei</li></ul>`);
     on('[data-g]', x => renderCard({ card: 'PositionCompare', props: { dateA: a.date, dateB: b.date, rateA: a.rate, rateB: b.rate, adjustedA: c.a, adjustedB: c.b } }, x));
     on('[data-j]', x => x.innerHTML = `<div class="row">${TAGS.slice(0, 4).map((t, i) => `<span class="chip"${i === 2 ? ' style="background:var(--pri);color:#fff"' : ''}>${t}</span>`).join('')}</div>${Object.entries(DJ).map(([k, j]) => `<div class="jr"><b>${+k.slice(8)} dec.</b><span>${j.tags.join(', ')}</span><em>oboseală ${j.e}/5</em></div>`).join('')}`);
@@ -41,7 +41,7 @@ function landing() {
 }
 
 // The story scene. Its figures are the same trend the app draws.
-function story(el, D, T, a, b) {
+function landingStory(el, D, T, a, b) {
   const hi = Math.ceil(Math.max(...T.pts.flatMap(p => [p.obs || 0, p.adj || 0])) / 4) * 4;
   Scene = UI.story(el, $$('#land .beat'), { hi, first: a.short, last: b.short, pts: T.pts.map(p => ({ day: p.day, obs: p.obs, adj: p.adj, share: p.share })), t: { obs: 'observat', adj: ['la aceeași', 'poziție'], back: ['timp pe', 'spate'] } }, Art.still);
 }
@@ -65,8 +65,9 @@ function nav(k, force) { const h = '#' + k; if (location.hash === h) { if (force
 function theme(night) { document.body.classList.toggle('night', night); $('meta[name=theme-color]').content = night ? '#080917' : '#c3e1fb'; }
 function route() {
   const k = location.hash.slice(1), P = Pages[k], L = $('#land'), A = $('#app'); Tip.hide(); $$('dialog').forEach(d => d.close());
+  if (document.body.dataset.page==='sunete' && k!=='sunete') NightAudio.leave();
   if (!P) { document.body.dataset.page = ''; theme(false); const was = L.hidden; L.hidden = false; A.hidden = true; $('#view').innerHTML = ''; landing(); document.title = 'SomnLens: vezi ce ascunde media'; if (was) (k && document.getElementById(k) || document.body).scrollIntoView({ behavior: 'instant' }); return; }
-  if (!S.seen && k !== 'start') return location.replace('#start');
+  if (!S.seen && k !== 'start' && k !== 'sunete') return location.replace('#start');
   document.body.dataset.page = k; theme(!!P.night); L.hidden = true; A.hidden = false; A.classList.toggle('bare', !!P.bare || !!P.night);
   const on = P.p || k; $$('.nav a,.tabs a').forEach(a => a.getAttribute('href') === '#' + on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('.tabs a[aria-current]') ? $('.tabs button').removeAttribute('aria-current') : $('.tabs button').setAttribute('aria-current', 'true');
   $('.demo').innerHTML = `${S.set === 'demo' ? 'Nopți demo, simulate.<br>' : ''}Nu este un diagnostic.<br><a href="#nopti">Datele tale</a>`;
@@ -76,7 +77,7 @@ function route() {
 const TABS = ['azi', 'noaptea', 'pozitii', 'tendinte'];
 function more() {
   const at = document.body.dataset.page, a = (k, i, t) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${I(i, 20)}${t}</a>`, grp = g => Object.entries(Pages).filter(([, p]) => p.g === g).map(([k, p]) => a(k, p.i, p.t)).join('');
-  sheet(`<h3>Mai mult</h3><div class="more"><div><h6>Interpretare</h6><div>${grp('Interpretare')}</div></div><div><h6>Tu</h6><div>${grp('Tu')}</div></div><div><h6>Nopți</h6><div>${a('nopti', 'moon', 'Nopțile mele')}${a('inregistrare', 'play', 'Înregistrează')}</div></div></div><p class="demo">${S.set === 'demo' ? 'Nopți demo, simulate. ' : ''}Nu este un diagnostic. <a href="#sus">Pagina de prezentare</a></p>`);
+  sheet(`<h3>Mai mult</h3><div class="more"><div><h6>Interpretare</h6><div>${grp('Interpretare')}</div></div><div><h6>Tu</h6><div>${grp('Tu')}</div></div><div><h6>Nopți</h6><div>${a('nopti', 'moon', 'Nopțile mele')}${Pages.sunete?a('sunete','mic','Sunetele nopții'):''}${a('inregistrare', 'play', 'Înregistrează')}</div></div></div><p class="demo">${S.set === 'demo' ? 'Nopți demo, simulate. ' : ''}Nu este un diagnostic. <a href="#sus">Pagina de prezentare</a></p>`);
 }
 
 /* ---------- presenter mode: ?demo ---------- */

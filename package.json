@@ -6,7 +6,7 @@
     "start": "node --env-file-if-exists=.env server.mjs",
     "phone": "node server.mjs --phone",
     "build": "node src/ui/build.mjs && python src/build.py",
-    "test": "node src/v6/core.test.js && node src/v6/assistant.test.mjs"
+    "test": "node src/v6/core.test.js && node src/v6/assistant.test.mjs && node --test src/v6/audio.test.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0"

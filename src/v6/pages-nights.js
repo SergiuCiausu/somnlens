@@ -93,9 +93,10 @@ const Pages = {
     const ev = [...n.events].sort((a, b) => a.min - b.min);
     el.innerHTML = head(`Noaptea de ${n.date}`, `${n.events.length} scăderi ale oxigenului în ${f(n.usable)} ore utile, ${span(n)}`, `<div class="row"><select aria-label="Alege noaptea" data-n>${nopt(n)}</select>${nightTabs('noaptea')}</div>`)
       + (n.scored ? '' : `<p class="pill warn">${I('alert', 15)} Sub ${C1.RULE.minUsable} ore utile. Noaptea se vede, dar nu primește scor.</p>`)
-      + `<div class="card"><div class="ch"><h3>Toate semnalele, pe aceeași oră</h3><button type="button" class="btn" data-all hidden>Toată noaptea</button></div><div data-l></div>${n.snore ? '' : '<p class="sm">Sforăitul lipsește: prototipul nu are microfon.</p>'}</div>
+      + `<div class="card"><div class="ch"><h3>Toate semnalele, pe aceeași oră</h3><button type="button" class="btn" data-all hidden>Toată noaptea</button></div><div data-l></div>${n.snore ? '' : Pages.sunete ? '<a href="#sunete">Deschide jurnalul audio separat</a>' : '<p class="sm">Sforăitul lipsește: prototipul nu are microfon.</p>'}</div>
       <div class="g2"><div class="card"><h3>Scăderi, de la cea mai adâncă</h3>${ev.length ? `<div class="evs">${ev.slice(0, 9).map(e => `<button type="button" data-e="${e.i}"><b>${clock(n, e.at)}</b><span>${e.p}</span><span>${Math.round(e.min)}%</span><span>${e.dur} s</span>${I('chev', 15)}</button>`).join('')}</div>` : '<p class="sm">Nu am găsit scăderi de cel puțin 3 puncte care să țină 10 secunde. Asta nu exclude apneea.</p>'}</div><div class="card" data-x ${phone.matches ? 'hidden' : ''}><h3>Alege o scădere</h3><p class="sm">Graficul se apropie de acel moment, iar aici vezi ce semnale se potrivesc.</p></div></div>`;
     const L = lanes($('[data-l]', el), n), all = $('[data-all]', el); all.onclick = () => { L.zoom(0, n.n); all.hidden = true; };
+    if (Pages.sunete && !window.SomnHost) attachAudioTrack($('[data-l]',el).parentElement,n,L,all);
     $('[data-n]', el).onchange = e => { S.pick(e.target.value); nav('noaptea', true); };
     // Snoring after the drop compared with snoring during it, from the real samples.
     const snoreBack = e => { let q = 0, a = 0, k = 0; for (let i = e.start; i < e.at; i++) q += n.snore[i]; for (let i = e.end; i < Math.min(n.n, e.end + 20); i++, k++) a += n.snore[i]; return k && a / k > 1.3 * q / Math.max(1, e.at - e.start); };
@@ -129,7 +130,8 @@ const Pages = {
     $('[data-expall]', el).onclick = () => dl(`somnlens-export-${C1.key(Date.now())}.json`, JSON.stringify({ app: 'SomnLens', set: S.set, risk: S.risk, jurnal: S.j, nights: N.map(n => ({ start: new Date(n.start).toISOString(), source: n.source, name: n.name, csv: C1.toCSV(n) })) }), 'application/json');
     $('[data-wipe]', el).onclick = async () => {
       if (Dev.rec) return toast('Oprește întâi înregistrarea.');
-      if (!await dialog('Ștergi tot?', `<p>Se șterg ${S.mine.length === 1 ? 'o noapte' : S.mine.length + ' nopți'}, jurnalul, profilul de risc și setările din acest browser. Acțiunea nu poate fi anulată.</p>`, 'Șterge tot', true)) return;
+      if (!await dialog('Ștergi tot?', `<p>Se șterg ${S.mine.length === 1 ? 'o noapte' : S.mine.length + ' nopți'}, jurnalul, ${Pages.sunete?'toate fragmentele și sesiunile audio, ':''}profilul de risc și setările din acest browser. Acțiunea nu poate fi anulată.</p>`, 'Șterge tot', true)) return;
+      if (Pages.sunete) { try { await NightAudio.wipe(); } catch { return toast('Nu am putut șterge jurnalul audio.'); } }
       await DB.wipe(); Object.assign(S, { mine: [], jr: {}, risk: null, cal: null, offset: 0, ai: false, notes: '', seen: false, rep: null }); await S.use('mine'); toast('Totul a fost șters.'); nav('start');
     };
   } },

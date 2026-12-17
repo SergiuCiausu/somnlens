@@ -21,6 +21,11 @@ with sync_playwright() as p:
     t('landing: one h1, every slot filled',g.locator('#land h1').count()==1 and g.evaluate("[...document.querySelectorAll('#land [data-v],#land [data-t],#land [data-l],#land [data-g],#land [data-r],#land [data-c],#land [data-cols]')].every(e=>e.childNodes.length&&!/undefined|NaN/.test(e.textContent))"))
     if LAY=='6d':
         g.click('#tab-3'); t('tabs: a click shows the screen',g.is_visible('#scr-3') and not g.is_visible('#scr-1')); g.keyboard.press('ArrowDown'); t('tabs: arrow keys move on',g.is_visible('#scr-4') and g.evaluate('document.activeElement.id')=='tab-4'); t('tabs: all pictures load',g.evaluate("[...document.querySelectorAll('#land img')].filter(i=>!i.classList.contains('slot-img')).every(i=>i.naturalWidth===750)"))
+    elif N=='6':
+        # The primary layout now draws the story with Remotion instead of data-t.
+        graph=g.locator('#land [data-story] svg:has(#stc)')
+        t('story: gap is bridged with a dotted line',graph.locator('path[stroke-dasharray]').count()>0 and graph.locator('g[clip-path] path').count()>=3)
+        t('story: first and last dates',all(d in graph.text_content() for d in ['2 dec.', '15 dec.']))
     else: t('graph: skipped night is linked and named','8 dec.: semnal slab' in g.evaluate("document.querySelector('#land [data-t]').textContent") and g.evaluate("[...document.querySelectorAll('#land [data-t] .br')].every(p=>p.getAttribute('d').length>10)")); t('graph: last date is the last night',g.evaluate("(()=>{const x=[...document.querySelectorAll('#land [data-t] svg>text.t3')].map(e=>e.textContent);return x.includes('15 dec.')&&!x.includes('8 dec.')||x.includes('2 dec.')})()"))
     g.evaluate("scrollTo({top:0,behavior:'instant'})"); g.wait_for_timeout(200)
     g.click('.hero [data-open]'); g.wait_for_timeout(120); t('sphere flies, app already usable',g.locator('.fly').count()==1 and g.is_visible('[data-nx]')); g.screenshot(path=O/'fly.png'); g.wait_for_timeout(1600); t('transition ends, first run opens',g.locator('.fly').count()==0 and 'Ce face' in g.inner_text('#view h1'))

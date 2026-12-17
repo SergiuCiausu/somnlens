@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+    id 'org.jetbrains.kotlin.android' version '2.1.20'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.1.20'
+}
+android {
+    namespace 'ro.somnlens'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ro.somnlens'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '0.1'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { compose true }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('offline')
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    implementation 'androidx.compose.foundation:foundation-layout:1.7.8'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.ui:ui:1.7.8'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1'
+    implementation 'org.tensorflow:tensorflow-lite:2.16.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250107'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
+def web = rootProject.file('../../6-somnlens.html')
+tasks.register('offlineAssets', Exec) {
+    inputs.files web, rootProject.file('../../src/audio_assets.py')
+    outputs.dir layout.buildDirectory.dir('offline')
+    commandLine 'python3', rootProject.file('../../src/audio_assets.py'), web, layout.buildDirectory.dir('offline').get().asFile
+}
+preBuild.dependsOn offlineAssets
+
+// Opt-in, local public test fixtures. Never merged into the user APK.
+if (providers.gradleProperty('audioFixtures').isPresent()) {
+    android.sourceSets.androidTest.assets.srcDir rootProject.file('../../.local/test-audio')
+}

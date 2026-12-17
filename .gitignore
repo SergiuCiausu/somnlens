@@ -4,3 +4,5 @@ node_modules/
 .font-advisor/
 .layout-advisor/
 src/.fontcache/
+
+.local/

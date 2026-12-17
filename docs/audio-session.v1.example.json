@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "demo-001",
+  "source": "synthetic",
+  "startedAtUtc": "2026-12-16T21:00:00Z",
+  "timeZone": "Europe/Bucharest",
+  "durationMs": 60000,
+  "validAudioMs": 55000,
+  "gaps": [
+    {
+      "startMs": 40000,
+      "endMs": 45000,
+      "reason": "input_lost"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "startMs": 12300,
+      "endMs": 13600,
+      "label": "cough",
+      "score": 0.81,
+      "model": "demo"
+    },
+    {
+      "id": "e2",
+      "startMs": 20900,
+      "endMs": 28700,
+      "label": "snore",
+      "score": 0.75,
+      "model": "demo"
+    },
+    {
+      "id": "e3",
+      "startMs": 49200,
+      "endMs": 52100,
+      "label": "speech",
+      "score": 0.78,
+      "model": "demo"
+    }
+  ]
+}

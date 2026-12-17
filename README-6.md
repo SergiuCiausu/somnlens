@@ -1,5 +1,9 @@
 # SomnLens, version 6
 
+## Sunetele nopții
+
+[Pornește modulul audio](docs/audio-run.md) din `6-somnlens.html#sunete` sau din aplicația Android. [Note despre Sleep Cycle și YAMNet](docs/audio-reference.md) · [Contractul JSON pentru dashboard](docs/audio-integration.md).
+
 ## Open it
 - **Quickest:** double-click `6-somnlens.html` in Chrome or Edge. Everything works except the live AI model.
 - **For the jury:** open `6-somnlens.html?demo`. It always starts from the same 14 simulated nights and saves nothing.

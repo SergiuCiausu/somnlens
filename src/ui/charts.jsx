@@ -71,7 +71,7 @@ export function Lanes({ W, rows, from, to, olo, hlo, hhi, oticks, hticks, xticks
       <Line dataKey="o" className="l1" type="linear" stroke="var(--s1)" strokeWidth={to - from < 2000 ? 2.5 : 1.75} strokeLinejoin="round" dot={false} activeDot={false} {...still} />
       <Drops events={events} r={to - from < 2000 ? 5.5 : few ? 4 : 3} />
     </ComposedChart>)}
-    {lane('Puls', 'bpm', <ComposedChart width={W} height={88} data={rows} margin={mg} accessibilityLayer={false}>{hatch}
+    {lane('Puls', 'bpm', <ComposedChart width={W} height={88} data={rows} margin={mg} accessibilityLayer={false}>
       <CartesianGrid vertical={false} className="gridc" syncWithTicks /><XAxis {...x} /><YAxis {...yx} domain={[hlo, hhi]} ticks={hticks} />{G.map((g, i) => bad(...g, i))}
       <Line dataKey="h" className="l2" type="linear" stroke="var(--s2)" strokeWidth={to - from < 2000 ? 2.25 : 1.6} strokeLinejoin="round" dot={false} activeDot={false} {...still} />
     </ComposedChart>)}
