@@ -9,7 +9,7 @@ body{font:400 34px/1.4 "Zalando Sans",system-ui,sans-serif;color:var(--k1);font-
 #sky i.n{background:linear-gradient(#070816,#12133a 55%,#2a2160)}#sky i.d{background:linear-gradient(135deg,#bfe6fb,#cdd3f9 38%,#dccdf6 68%,#f6d2e3)}
 #sky canvas{top:auto;bottom:0;height:46%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
 #sky canvas.n{opacity:.8}#sky canvas.d{opacity:.5}body:not(.day) #sky .d,body.day #sky .n{opacity:0}
-body[data-s=gets] #sky canvas.d,body[data-s=many] #sky canvas.n{opacity:.22}
+body[data-s=gets] #sky canvas.d,body[data-s=many] #sky canvas.n,body[data-s=harm] #sky canvas.n{opacity:.22}
 #stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;outline:0}
 .s{position:absolute;inset:0;padding:104px 120px;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s}
 .s.on{visibility:visible;opacity:1;transition:opacity .5s ease .15s}
@@ -21,8 +21,12 @@ h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.045em;line-hei
 .s.on>:nth-child(2){animation-delay:.18s}.s.on figure:nth-of-type(2){animation-delay:.35s}.s.on dl>div:nth-child(1){animation-delay:.35s}.s.on dl>div:nth-child(2){animation-delay:.6s}.s.on dl>div:nth-child(3){animation-delay:.85s}
 
 #sleeper{position:absolute;left:330px;top:400px;width:1260px;height:640px;opacity:0;transition:opacity .5s ease;pointer-events:none;-webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-body[data-s=hook] #sleeper{opacity:1}body[data-s=gets] #sleeper{opacity:1;left:960px;top:90px;width:880px;height:540px}
+body[data-s=cover] #sleeper,body[data-s=hook] #sleeper{opacity:1}body[data-s=cover] #count{opacity:0}body[data-s=gets] #sleeper{opacity:1;left:960px;top:90px;width:880px;height:540px}
 .hook{text-align:center}.hook .lead{margin-top:28px}
+
+.harm{display:flex;flex-direction:column;justify-content:center;padding-bottom:150px}.harm h2{font-size:96px}.harm .lead{margin-top:28px}
+.facts{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:64px;margin-top:100px}.facts p{padding-top:34px;border-top:2px solid rgba(179,182,216,.3);font-size:36px;line-height:1.35;color:var(--k2);text-wrap:balance}.facts b{display:block;margin-bottom:26px;font:500 132px/1 var(--display);letter-spacing:-.07em;color:var(--k1);white-space:nowrap}.facts .worst{border-color:var(--back)}.facts .worst b{color:var(--back)}
+.s.on .facts p{animation:in .7s var(--out) both}.s.on .facts p:nth-child(1){animation-delay:.35s}.s.on .facts p:nth-child(2){animation-delay:.6s}.s.on .facts p:nth-child(3){animation-delay:.95s}
 
 .many{display:grid;grid-template-columns:860px 1fr;gap:80px;align-items:center;padding-bottom:150px}.many .huge{font:500 190px/1 var(--display);letter-spacing:-.07em;margin:64px 0 20px -8px}.huge span{font-size:64px;letter-spacing:-.04em}
 .many .lead{max-width:720px}.grids{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}.grids .cap{grid-column:1/-1}
@@ -45,12 +49,20 @@ figcaption{margin-top:24px;font-size:32px;color:var(--k2)}figcaption b{display:b
 <main id="stage" tabindex="-1">
 <div id="sleeper" aria-hidden="true"></div>
 
+<section class="s cover" data-t="0" data-note="Ecran de așteptare, fără text. Apasă → când începi."></section>
+
 <section class="s hook" data-t="8" data-note="Pauză scurtă înainte să vorbești. „Apneea în somn înseamnă că respirația se oprește sau slăbește, din nou și din nou, în timp ce dormi. Iar tu nu ai cum să vezi asta.”">
 <h1>Noaptea, nu vezi cum respiri</h1>
 <p class="lead">În apneea în somn, respirația se oprește sau slăbește, din nou și din nou.</p>
 <p class="src">Animație ilustrativă</p></section>
 
-<section class="s many" data-t="12" data-note="„Aproape un miliard de adulți au apnee. Cei mai mulți cu forme moderate sau severe nu erau diagnosticați.” Dacă juriul întreabă: 936 de milioane este o estimare globală, include formele ușoare, iar studiul a fost finanțat de ResMed. Procentele vin dintr-un studiu din SUA, din 1997. Nu avem o cifră națională pentru România.">
+<section class="s harm" data-t="14" data-note="„Apneea nu se termină când te trezești. O treime dintre pacienți au simptome de depresie, o treime de anxietate. Iar la formele severe, riscul de deces este de trei ori mai mare.” Dacă juriul întreabă: sunt asocieri, nu dovezi că apneea le provoacă, iar legătura cu depresia merge probabil în ambele sensuri. 35% și 32% sunt simptome, nu diagnostice, dintr-o analiză a 73 de articole. Riscul de 3 ori (interval 1,4–6,3) vine dintr-un studiu pe 1.522 de oameni din SUA, urmăriți până la 18 ani, ajustat pentru vârstă, sex și greutate.">
+<h2>Apneea nu se termină dimineața</h2>
+<p class="lead">Calitatea vieții poate scădea la un nivel comparabil cu al altor boli cronice.</p>
+<div class="facts"><p><b>35%</b>dintre pacienți au simptome de depresie</p><p><b>32%</b>dintre pacienți au simptome de anxietate</p><p class="worst"><b>de 3 ori</b>mai mare riscul de deces, la forme severe față de oameni fără apnee</p></div>
+<p class="src">Asocieri, nu dovezi de cauzalitate. Baldwin et al., Sleep, 2001. Garbarino et al., Behav Sleep Med, 2020. Young et al., Sleep, 2008.</p></section>
+
+<section class="s many"data-t="12" data-note="„Aproape un miliard de adulți au apnee. Cei mai mulți cu forme moderate sau severe nu erau diagnosticați.” Dacă juriul întreabă: 936 de milioane este o estimare globală, include formele ușoare, iar studiul a fost finanțat de ResMed. Procentele vin dintr-un studiu din SUA, din 1997. Nu avem o cifră națională pentru România.">
 <div><h2>Cei mai mulți nu știu că o au</h2><p class="huge">936 <span>de milioane</span></p><p class="lead">de adulți între 30 și 69 de ani au apnee în somn, la nivel global</p></div>
 <div class="grids"><p class="cap">Nediagnosticați, la forme moderate sau severe</p>
 <figure><div class="dots" data-dots="82"></div><figcaption><b>82%</b> dintre bărbați</figcaption></figure>
@@ -343,16 +355,20 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 d=normalize(X*u.x*FO+Y*u.y*FO
   let slides = $$('.s').filter(s => !('opt' in s.dataset)), cur = -1, t0 = 0, bed = null;
   const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; }; fit(); addEventListener('resize', fit);
 
-  const sleep = () => { if (!bed) return; const on = ['hook', 'gets'].includes(body.dataset.s); if (on) bed.seek(0); on && !Art.still ? bed.play() : bed.pause(); };
+  // The cover is slide 0, so the other slides keep their numbers in the counter and in the address.
+  const count = () => $('#count').textContent = `${cur} / ${slides.length - 1}`;
+  let was;
+  // Going from the cover to the first slide keeps the animation running, without a restart.
+  const sleep = () => { if (!bed) return; const s = body.dataset.s, on = ['cover', 'hook', 'gets'].includes(s); if (on && !(s === 'hook' && was === 'cover')) bed.seek(0); on && !Art.still ? bed.play() : bed.pause(); };
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; if (cur >= 0 && !t0) t0 = performance.now();
     cur = i; const s = slides[i]; $$('.s').forEach(x => { x.classList.toggle('on', x === s); x.inert = x !== s; });
-    body.classList.toggle('day', s.classList.contains('day')); body.dataset.s = s.classList[1]; $('#count').textContent = `${i + 1} / ${slides.length}`; history.replaceState(null, '', '#' + (i + 1));
+    body.classList.toggle('day', s.classList.contains('day')); was = body.dataset.s; body.dataset.s = s.classList[1]; count(); history.replaceState(null, '', '#' + i);
     if (s === film) { video.currentTime = 0; video.play().catch(() => { video.muted = true; video.play(); }); } else video.pause();
     sleep(); $('#notes p').textContent = s.dataset.note;
   }
   // The film is a separate file. Its slide exists only when video.mp4 is next to this page.
-  const addFilm = () => { if (slides.includes(film)) return; const was = slides[cur]; slides = $$('.s'); cur = slides.indexOf(was); $('#count').textContent = `${cur + 1} / ${slides.length}`; };
+  const addFilm = () => { if (slides.includes(film)) return; const at = slides[cur]; slides = $$('.s'); cur = slides.indexOf(at); count(); };
   video.readyState ? addFilm() : video.addEventListener('loadedmetadata', addFilm);
 
   addEventListener('keydown', e => {
@@ -369,7 +385,7 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 d=normalize(X*u.x*FO+Y*u.y*FO
   setInterval(() => { if (cur < 0 || $('#notes').hidden) return; $('#notes b').textContent = mm(t0 ? (performance.now() - t0) / 1000 : 0); $('#notes span').textContent = `ținta la final de slide: ${mm(slides.slice(0, cur + 1).reduce((a, s) => a + +s.dataset.t, 0))}`; }, 250);
 
   $$('[data-dots]').forEach(x => x.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < +x.dataset.dots ? '' : ' class="ok"'}></i>`).join(''));
-  go((+location.hash.slice(1) || 1) - 1);
+  go(+location.hash.slice(1) || 0);
   setTimeout(() => {
     $$('[data-peaks]').forEach(c => Art.mountains(c, { w: 1300, h: 640, hor: .6, scale: 54, cam: 17, seed: 7, pal: PAL[c.dataset.peaks] }));
     // 7 drops on the back for 2 on the side: the same ratio as the demo nights, 3,5 to 1

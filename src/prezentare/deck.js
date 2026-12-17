@@ -4,16 +4,20 @@
   let slides = $$('.s').filter(s => !('opt' in s.dataset)), cur = -1, t0 = 0, bed = null;
   const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; }; fit(); addEventListener('resize', fit);
 
-  const sleep = () => { if (!bed) return; const on = ['hook', 'gets'].includes(body.dataset.s); if (on) bed.seek(0); on && !Art.still ? bed.play() : bed.pause(); };
+  // The cover is slide 0, so the other slides keep their numbers in the counter and in the address.
+  const count = () => $('#count').textContent = `${cur} / ${slides.length - 1}`;
+  let was;
+  // Going from the cover to the first slide keeps the animation running, without a restart.
+  const sleep = () => { if (!bed) return; const s = body.dataset.s, on = ['cover', 'hook', 'gets'].includes(s); if (on && !(s === 'hook' && was === 'cover')) bed.seek(0); on && !Art.still ? bed.play() : bed.pause(); };
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; if (cur >= 0 && !t0) t0 = performance.now();
     cur = i; const s = slides[i]; $$('.s').forEach(x => { x.classList.toggle('on', x === s); x.inert = x !== s; });
-    body.classList.toggle('day', s.classList.contains('day')); body.dataset.s = s.classList[1]; $('#count').textContent = `${i + 1} / ${slides.length}`; history.replaceState(null, '', '#' + (i + 1));
+    body.classList.toggle('day', s.classList.contains('day')); was = body.dataset.s; body.dataset.s = s.classList[1]; count(); history.replaceState(null, '', '#' + i);
     if (s === film) { video.currentTime = 0; video.play().catch(() => { video.muted = true; video.play(); }); } else video.pause();
     sleep(); $('#notes p').textContent = s.dataset.note;
   }
   // The film is a separate file. Its slide exists only when video.mp4 is next to this page.
-  const addFilm = () => { if (slides.includes(film)) return; const was = slides[cur]; slides = $$('.s'); cur = slides.indexOf(was); $('#count').textContent = `${cur + 1} / ${slides.length}`; };
+  const addFilm = () => { if (slides.includes(film)) return; const at = slides[cur]; slides = $$('.s'); cur = slides.indexOf(at); count(); };
   video.readyState ? addFilm() : video.addEventListener('loadedmetadata', addFilm);
 
   addEventListener('keydown', e => {
@@ -30,7 +34,7 @@
   setInterval(() => { if (cur < 0 || $('#notes').hidden) return; $('#notes b').textContent = mm(t0 ? (performance.now() - t0) / 1000 : 0); $('#notes span').textContent = `ținta la final de slide: ${mm(slides.slice(0, cur + 1).reduce((a, s) => a + +s.dataset.t, 0))}`; }, 250);
 
   $$('[data-dots]').forEach(x => x.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < +x.dataset.dots ? '' : ' class="ok"'}></i>`).join(''));
-  go((+location.hash.slice(1) || 1) - 1);
+  go(+location.hash.slice(1) || 0);
   setTimeout(() => {
     $$('[data-peaks]').forEach(c => Art.mountains(c, { w: 1300, h: 640, hor: .6, scale: 54, cam: 17, seed: 7, pal: PAL[c.dataset.peaks] }));
     // 7 drops on the back for 2 on the side: the same ratio as the demo nights, 3,5 to 1
