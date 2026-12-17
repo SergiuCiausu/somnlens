@@ -1,0 +1,15 @@
+/* Layout 6b: the two-night question is the hero. */
+#land.vb{
+.hero{padding:22px 0 36px}.hero>.w{gap:16px;min-height:0;padding-bottom:0;justify-items:center;text-align:center;grid-template-columns:minmax(0,1fr)}.q{display:grid;gap:10px;justify-items:center}.lead{margin:0;max-width:46ch}
+.hills{height:46%}.hills canvas{opacity:.32}
+.pick{width:100%;align-items:center}.pick button{justify-items:center;text-align:center;background:rgba(255,255,255,.66)}.pick [aria-pressed=true]{background:#fff}.pick .orb{order:-1;grid-column:1/-1;max-width:210px;margin:0 auto -6px}.pick .big{font-size:42px}
+.chipg{left:50%;top:50%;right:auto;bottom:auto;translate:-50% -50%;white-space:nowrap;opacity:0;animation:none;transition:opacity .25s var(--out)}.chipg i{font-style:normal}
+&.picked .chipg{opacity:1}.ans{display:grid;max-width:44em;min-height:6.4em}.ans>p{grid-area:1/1}.say{padding:0;visibility:hidden;font-size:16px}.hint{color:var(--k2);font-size:16px}&.picked .say{visibility:visible}&.picked .hint{visibility:hidden}
+.hero .cta{justify-content:center;width:100%}.why{display:none}&.picked .why{display:inline-flex}.hero .cta{min-height:46px;align-items:center}.hero .fine{margin:0}
+section.rev{display:none}section.rev.on{display:block}.rev.on>div{padding-top:0}
+.wide{padding:18px 14px}.tri{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.tri>li{display:grid;gap:8px;align-content:start}.tri p{color:var(--k2)}.tri .v{height:270px;overflow:hidden;border-radius:var(--rad);background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);padding:18px 16px 0;margin-bottom:6px}.tri .v canvas{width:min(100%,250px);aspect-ratio:1;margin:-6px auto 0;display:block}.tri .card{background:rgba(255,255,255,.72)}.tri .v>div{height:100%;overflow:hidden;-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.paper .h{font:500 19px/1.25 var(--display);letter-spacing:-.04em}
+@media(min-width:720px){.ans{min-height:3.2em}.hero{padding:36px 0 60px}.wide{padding:26px 28px}.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tri .v{height:280px}.pick{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:20px}.pick .orb{order:0;grid-column:auto;max-width:none;margin:0;width:100%}}
+@media(min-width:900px){.hero>.w{gap:20px;min-height:calc(100svh - 160px);align-content:center}.pick{max-width:1040px;gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,min(380px,42svh)) minmax(0,1fr)}.pick button{padding:30px 24px;gap:8px}.pick .big{font-size:60px}.say,.hint{font-size:17px}.ans{min-height:3.2em}
+.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:center}.duo .hd{margin:0}.chipg b{font-size:22px}}
+}

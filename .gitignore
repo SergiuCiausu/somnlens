@@ -4,3 +4,6 @@ node_modules/
 .font-advisor/
 .layout-advisor/
 src/.fontcache/
+src/video/public/
+somnlens-trailer.mp4
+somnlens-trailer*.mp4

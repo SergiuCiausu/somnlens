@@ -1,7 +1,7 @@
 /* SomnLens engine. No DOM. All medical numbers come from here, never from the interface or the model. */
 const Core = (() => {
-  const SLx = typeof SL !== 'undefined' ? SL : require('./data.js');
-  const RULE = { drop: 3, seconds: 10, baseline: 120, minUsable: 4, minStratum: .5 };
+  const Src = typeof Data !== 'undefined' ? Data : require('./nights.js');
+  const RULE = { drop: 3, seconds: 10, baseline: 120, minUsable: 4, minStratum: .5, minPosition: 2 };
   const MO = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
   const p2 = n => String(n).padStart(2, '0');
   // A night belongs to the evening it started on.
@@ -30,12 +30,13 @@ const Core = (() => {
   function analyse(r) {
     const n = r.spo2.length, hours = { spate: 0, lateral: 0, other: 0 }, cnt = { spate: 0, lateral: 0, other: 0 }; let ok = 0, low = 0, min = 101, hs = 0, hn = 0;
     for (const g of r.pos) { const k = stratum(g.p) || 'other'; if (g.p === 'ridicat') continue; for (let i = g.from; i < Math.min(n, g.to); i++) if (r.spo2[i] === r.spo2[i]) { hours[k] += 1 / 3600; ok++; if (r.spo2[i] < 90) low++; if (r.spo2[i] < min) min = r.spo2[i]; } }
-    for (let i = 0; i < n; i++) if (r.hr[i] === r.hr[i]) { hs += r.hr[i]; hn++; }
+    for (const g of r.pos) if (g.p !== 'ridicat') for (let i = g.from; i < Math.min(n, g.to); i++) if (r.hr[i] === r.hr[i]) { hs += r.hr[i]; hn++; }
     const events = detect(r.spo2).map(e => { const p = posAt(r, e.at), pre = r.hr[Math.max(0, e.start - 10)]; let pk = 0; for (let j = e.at; j < Math.min(n, e.at + 40); j++) if (r.hr[j] > pk) pk = r.hr[j]; return { ...e, p, rise: pk && pre === pre ? Math.max(0, pk - pre) : null }; }).filter(e => e.p !== 'ridicat').map((e, i) => ({ ...e, i }));
     events.forEach(e => cnt[stratum(e.p) || 'other']++);
     for (const k in hours) hours[k] = Math.round(hours[k] * 3600) / 3600;
+    const by = {}; for (const g of r.pos) { const o = by[g.p] ||= { s: 0, c: 0 }; for (let i = g.from; i < Math.min(n, g.to); i++) if (r.spo2[i] === r.spo2[i]) o.s++; } events.forEach(e => by[e.p] && by[e.p].c++);
     const usable = ok / 3600, known = hours.spate + hours.lateral;
-    return { ...r, n, events, hours, cnt, usable, H: n / 3600, odi: usable ? events.length / usable : 0, rate: { spate: hours.spate ? cnt.spate / hours.spate : null, lateral: hours.lateral ? cnt.lateral / hours.lateral : null }, share: known ? hours.spate / known : null, low: low / 60, min: ok ? min : null, hrAvg: hn ? hs / hn : null, scored: usable >= RULE.minUsable, date: dateL(r.start), short: dateS(r.start), key: key(r.start) };
+    return { ...r, n, events, hours, cnt, by, usable, H: n / 3600, odi: usable ? events.length / usable : 0, rate: { spate: hours.spate ? cnt.spate / hours.spate : null, lateral: hours.lateral ? cnt.lateral / hours.lateral : null }, share: known ? hours.spate / known : null, low: low / 60, min: ok ? min : null, hrAvg: hn ? hs / hn : null, scored: usable >= RULE.minUsable, date: dateL(r.start), short: dateS(r.start), key: key(r.start) };
   }
   const adj = (n, s) => (s ? n.rate.spate * s : 0) + (s < 1 ? n.rate.lateral * (1 - s) : 0);
   const se = (n, s) => Math.sqrt(s * s * Math.max(1, n.cnt.spate) / n.hours.spate ** 2 + (1 - s) ** 2 * Math.max(1, n.cnt.lateral) / n.hours.lateral ** 2);
@@ -61,15 +62,37 @@ const Core = (() => {
     return { pts, slope, clear, dir: clear ? Math.sign(slope) : 0, used: v.length };
   }
 
-  /* ---------- raw sensor lines: ms,red,ir,ax,ay,az ---------- */
+  /* ---------- positions over many nights: drops and hours are added up first, so a short stretch never weighs as much as a long one ---------- */
+  const pool = (h, c) => ({ h, c, rate: h ? c / h : null, enough: h >= RULE.minPosition });
+  const sum = (L, g) => pool(L.reduce((s, n) => s + g(n)[0], 0), L.reduce((s, n) => s + g(n)[1], 0));
+  // A gap is clear when it is far above counting noise and at least 30%.
+  const gap = (x, y) => { const a = x.rate, b = y.rate, z = Math.abs(a - b) / Math.sqrt(Math.max(1, x.c) / x.h ** 2 + Math.max(1, y.c) / y.h ** 2); return { a, b, clear: z >= 2.5 && Math.max(a, b) >= 1.3 * Math.min(a, b) }; };
+  function positions(nights) {
+    const used = nights.filter(n => n.scored && n.share != null), st = (L, k) => sum(L, n => [n.hours[k], n.cnt[k]]), back = st(used, 'spate'), side = st(used, 'lateral'), by = {};
+    for (const p of ['spate', 'stânga', 'dreapta', 'față']) by[p] = sum(used, n => { const o = n.by?.[p], sure = p === 'spate' || p === 'față' || (n.sides ?? n.source !== 'sensor'); return o && sure ? [o.s / 3600, o.c] : [0, 0]; });
+    const ready = back.enough && side.enough, g = ready ? gap(back, side) : null, dir = g?.clear ? Math.sign(back.rate - side.rate) : 0, lo = ready ? Math.min(back.rate, side.rate) : 0;
+    let change = null;
+    if (used.length >= 10) {
+      const A = used.slice(0, 5), B = used.slice(-5), q = [A, B].map(L => ({ b: st(L, 'spate'), s: st(L, 'lateral'), o: sum(L, n => [n.usable, n.events?.length ?? n.drops]) }));
+      // The direction comes from all comparable nights at one position mix. It is only said when both positions moved the same way.
+      if (q.every(x => x.b.enough && x.s.enough)) { const ref = used.find(n => !why(n)), t = trend(used, ref ? ref.share : null), k = t.dir && Math.sign(q[1].b.rate - q[0].b.rate) === t.dir && Math.sign(q[1].s.rate - q[0].s.rate) === t.dir ? t.dir : 0; change = { first: A, last: B, back: q.map(x => x.b.rate), side: q.map(x => x.s.rate), avg: q.map(x => x.o.rate), share: q.map(x => x.b.h / (x.b.h + x.s.h)), dir: k, nights: t.used }; }
+    }
+    return { used, back, side, by, ready, dir, ratio: dir && lo ? Math.max(back.rate, side.rate) / lo : null, change };
+  }
+
+  /* ---------- raw sensor lines: ms,red,ir,x,y,z ----------
+     The GY-87 sends x, y, z in g, from -2 to 2 with two decimals. Only direction and relative change are used, so raw MPU6050 counts work too.
+     Three zeros mean the motion sensor doesn't answer. */
   function Proc(opt = {}) {
-    let win = [], last = null, off = 0, sec = -1, lines = 0, bad = 0; const spo2 = [], hr = [], pos = [], cal = opt.cal || [0, 0, 1]; let live = { contact: 'none' };
+    let win = [], last = null, off = 0, sec = -1, lines = 0, bad = 0; const spo2 = [], hr = [], pos = [], cal = opt.cal || [0, 0, 1], unit = v => { const g = Math.hypot(...v) || 1; return v.map(x => x / g); };
+    // With the chest direction saved on the left side too, the board can sit on the chest at any angle.
+    const left = opt.side && (() => { const z = unit(cal), k = opt.side.reduce((s, v, i) => s + v * z[i], 0); return unit(opt.side.map((v, i) => v - k * z[i])); })(), up = left && [cal[1] * left[2] - cal[2] * left[1], cal[2] * left[0] - cal[0] * left[2], cal[0] * left[1] - cal[1] * left[0]]; let live = { contact: 'none' };
     const mean = (a, k) => { let s = 0; for (const x of a) s += x[k]; return s / a.length; };
     function second() {
       const w = win, n = w.length, dur = n > 1 ? w[n - 1][0] - w[0][0] : 0; let o = NaN, h = NaN, p = 'necunoscut', c = 'none';
       if (n > 20 && dur > 2) {
         const fs = (n - 1) / dur, R = mean(w, 1), IR = mean(w, 2), g = [mean(w, 3), mean(w, 4), mean(w, 5)], G = Math.hypot(...g);
-        if (G > 0) { const d = g.map(v => v / G), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], z = dot(d, cal), y = d[1], x = dot(d, [cal[2], 0, -cal[0]]); const m = Math.max(Math.abs(z), Math.abs(y), Math.abs(x)); p = m === Math.abs(z) ? (z > 0 ? 'spate' : 'față') : m === Math.abs(y) ? 'ridicat' : x < 0 ? 'stânga' : 'dreapta'; live.g = d; }
+        if (G > 0) { const d = g.map(v => v / G), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], z = dot(d, cal), y = up ? dot(d, up) : d[1], x = left ? -dot(d, left) : dot(d, [cal[2], 0, -cal[0]]); const m = Math.max(Math.abs(z), Math.abs(y), Math.abs(x)); p = m === Math.abs(z) ? (z > 0 ? 'spate' : 'față') : m === Math.abs(y) ? 'ridicat' : x < 0 ? 'stânga' : 'dreapta'; live.g = d; }
         const mag = w.map(s => Math.hypot(s[3], s[4], s[5])), mm = mag.reduce((a, b) => a + b, 0) / n, mv = mm ? Math.sqrt(mag.reduce((a, b) => a + (b - mm) ** 2, 0) / n) / mm : 0;
         const k = Math.max(2, Math.round(fs * .4)), hp = j => { const cs = [0]; for (const s of w) cs.push(cs[cs.length - 1] + s[j]); return w.map((s, i) => { const a = Math.max(0, i - k), b = Math.min(n, i + k + 1); return s[j] - (cs[b] - cs[a]) / (b - a); }).slice(k, n - k); };
         const r = hp(1), q = hp(2), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), ar = rms(r), ai = rms(q), pi = ai / IR;
@@ -91,7 +114,7 @@ const Core = (() => {
         win.push(v); return true;
       },
       get live() { return live; }, get stats() { return { lines, bad, fs: live.fs }; }, get win() { return win; },
-      record(start, source) { const n = spo2.length, sm = new Float32Array(n); for (let i = 0; i < n; i++) { const a = spo2.slice(Math.max(0, i - 2), i + 3).filter(x => x === x).sort((a, b) => a - b); sm[i] = spo2[i] === spo2[i] ? a[a.length >> 1] : NaN; } return { start, source, spo2: sm, hr: Float32Array.from(hr), snore: null, pos: segs(pos) }; }
+      record(start, source) { const n = spo2.length, sm = new Float32Array(n); for (let i = 0; i < n; i++) { const a = spo2.slice(Math.max(0, i - 2), i + 3).filter(x => x === x).sort((a, b) => a - b); sm[i] = spo2[i] === spo2[i] ? a[a.length >> 1] : NaN; } return { start, source, spo2: sm, hr: Float32Array.from(hr), snore: null, pos: segs(pos), sides: !!left }; }
     };
   }
   function segs(p, short = 20) { let o = []; p.forEach((v, i) => { const l = o[o.length - 1]; if (l && l.p === v) l.to = i + 1; else o.push({ p: v, from: i, to: i + 1 }); }); const r = []; for (const g of o) { const l = r[r.length - 1]; if (l && (l.p === g.p || g.to - g.from < short)) l.to = g.to; else if (l && l.to - l.from < short && r.length === 1) { r[0] = { p: g.p, from: 0, to: g.to }; } else r.push({ ...g }); } return r; }
@@ -99,7 +122,7 @@ const Core = (() => {
   /* A board that prints what the real one should, built from a known night. Used for tests and the labelled simulation. */
   function* board(n, from = 0, to = n.n, fs = 50) {
     let ph = 0, ms = 0; const G = { spate: [0, 0, 1], 'stânga': [-1, 0, 0], dreapta: [1, 0, 0], 'față': [0, 0, -1], ridicat: [0, 1, 0] };
-    for (let i = from * fs; i < to * fs; i++) { const s = Math.min(n.n - 1, i / fs | 0), g = G[posAt(n, s)], h = n.hr[s], o = n.spo2[s]; ph += h / 60 / fs; const f = ph % 1, b = Math.exp(-(((f - .2) / .1) ** 2)) + .35 * Math.exp(-(((f - .5) / .12) ** 2)), R = (110 - o) / 25, nz = Math.sin(i * 12.9898) * 6; yield `${Math.round(ms)},${Math.round(90000 * (1 - .012 * R * b) + nz)},${Math.round(120000 * (1 - .012 * b) + nz)},${g[0] * 16384 | 0},${g[1] * 16384 | 0},${(g[2] * 16384 | 0) + (Math.sin(i / fs * 1.5) * 90 | 0)}`; ms += 1000 / fs; }
+    for (let i = from * fs; i < to * fs; i++) { const s = Math.min(n.n - 1, i / fs | 0), g = G[posAt(n, s)], h = n.hr[s], o = n.spo2[s]; ph += h / 60 / fs; const f = ph % 1, b = Math.exp(-(((f - .2) / .1) ** 2)) + .35 * Math.exp(-(((f - .5) / .12) ** 2)), R = (110 - o) / 25, nz = Math.sin(i * 12.9898) * 6; yield `${Math.round(ms)},${Math.round(90000 * (1 - .012 * R * b) + nz)},${Math.round(120000 * (1 - .012 * b) + nz)},${g.map((a, k) => (a + (k === 2 ? Math.sin(i / fs * 1.5) * .0055 : 0)).toFixed(2).replace('-0.00', '0.00')).join()}`; ms += 1000 / fs; }
   }
 
   /* ---------- import ---------- */
@@ -133,19 +156,83 @@ const Core = (() => {
   }
   function toCSV(n) { const o = ['timp,spo2,puls,pozitie'], d = s => { const x = new Date(n.start + s * 1000); return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())} ${p2(x.getHours())}:${p2(x.getMinutes())}:${p2(x.getSeconds())}`; }; for (let i = 0; i < n.n; i++) o.push(`${d(i)},${n.spo2[i] === n.spo2[i] ? n.spo2[i].toFixed(1) : ''},${n.hr[i] === n.hr[i] ? n.hr[i].toFixed(0) : ''},${posAt(n, i)}`); return o.join('\n'); }
 
-  function demo() {
-    const T = SLx.trend, mk = (g, i, rec) => ({ id: 'demo-' + i, start: +new Date(2026, 11, i + 2, 0, i === 0 ? 23 * 60 + 25 : i === 13 ? 23 * 60 + 40 : 23 * 60 + (i * 17) % 50), source: 'demo', spo2: rec.spo2, hr: rec.hr, snore: rec.snore, pos: rec.pos });
-    return T.map((t, i) => {
-      if (i === 0) return mk(t, i, SLx.A); if (i === 13) return mk(t, i, SLx.B);
-      const bh = Math.round(6 * t.share * 20) / 20, sh = 6 - bh, nb = Math.round(t.back * bh), ns = Math.round(t.side * sh), a = Math.round(bh * 11) / 20, r = SLx.night({ seed: 100 + i, date: '', label: '', startMin: 0, segs: [{ p: 'stânga', h: sh / 3, n: Math.floor(ns / 3) }, { p: 'spate', h: a, n: Math.round(nb * a / bh) }, { p: 'dreapta', h: sh / 3, n: Math.floor(ns / 3) }, { p: 'spate', h: bh - a, n: nb - Math.round(nb * a / bh) }, { p: 'stânga', h: sh / 3, n: ns - 2 * Math.floor(ns / 3) }] });
-      r.pos.forEach(g => { g.from = Math.round(g.from); g.to = Math.round(g.to); });
-      if (i === 6) for (let k = 9000; k < 19800; k++) r.spo2[k] = r.hr[k] = NaN;    // a night with a loose sensor
-      return mk(t, i, r);
+  // The simulated nights of data/nights, one JSON file each.
+  const fl = a => Float32Array.from(a, x => x ?? NaN);
+  const rec = o => ({ start: +new Date(o.start), spo2: fl(o.spo2), hr: fl(o.hr), snore: o.snore ? fl(o.snore.level) : null, snoreIv: o.snore?.intervals ?? null, talk: o.talk?.intervals ?? null, pos: o.positions.map(g => ({ ...g })) });
+  const demo = () => Src.nights.map(o => ({ id: o.id, source: 'demo', ...rec(o) }));
+  function importJSON(text) {
+    let o; try { o = JSON.parse(text); } catch { throw Error('Fișierul JSON nu este scris corect.'); }
+    const no = m => { throw Error(`Fișierul JSON nu are formatul unei nopți: ${m}.`); }, n = o?.spo2?.length;
+    if (o?.version !== 1) no('lipsește versiunea 1'); if (!Array.isArray(o.spo2) || !Array.isArray(o.hr) || o.hr.length !== n) no('oxigenul și pulsul trebuie să aibă la fel de multe valori'); if (n < 60 || n > 57600) no('durata trebuie să fie între un minut și 16 ore');
+    if (!(+new Date(o.start) > 0)) no('ora de început nu se poate citi'); const num = (a, lo, hi) => a.map(x => typeof x === 'number' && x >= lo && x <= hi ? x : null);
+    let t = 0; const P = Array.isArray(o.positions) ? o.positions : []; for (const g of P) { if (g?.from !== t || !(g.to > t) || !Object.values(POS).concat('necunoscut').includes(g.p)) no('pozițiile trebuie să se lege una de alta'); t = g.to; } if (P.length && t !== n) no('pozițiile nu acoperă toată noaptea');
+    const sn = o.snore, iv = sn?.intervals; if (sn && (!Array.isArray(sn.level) || sn.level.length !== n || !Array.isArray(iv) || iv.some(v => !(v?.from >= 0 && v.to > v.from && v.to <= n && v.breathsPerMin > 0)))) no('sforăitul nu se potrivește cu durata nopții');
+    const tk = o.talk?.intervals; if (o.talk && (!Array.isArray(tk) || tk.some(v => !(v?.from >= 0 && v.to > v.from && v.to <= n)))) no('vorbitul în somn nu se potrivește cu durata nopții');
+    const clean = { talk: tk ? { intervals: tk.map(v => ({ from: v.from, to: v.to })) } : null, start: o.start, spo2: num(o.spo2, 50, 100), hr: num(o.hr, 25, 220), positions: P.length ? P.map(g => ({ p: g.p, from: g.from, to: g.to })) : [{ p: 'necunoscut', from: 0, to: n }], snore: sn ? { level: num(sn.level, 0, 1).map(x => x ?? 0), intervals: iv.map(v => ({ from: v.from, to: v.to, intensity: +v.intensity || 0, breathsPerMin: +v.breathsPerMin })) } : null };
+    if (!clean.spo2.some(x => x != null)) no('oxigenul nu are valori între 50 și 100');
+    return { rec: { source: 'import', ...(o.simulated ? { name: 'Noapte simulată' } : {}), ...rec(clean) }, skipped: 0, kind: 'JSON SomnLens' };
+  }
+
+  // The night in a few numbers. Only the time lying down counts: the sensors can't tell sleep from rest.
+  function overview(n) {
+    const lie = n.pos.filter(g => g.p !== 'ridicat' && g.from < n.n), sec = L => L.reduce((s, g) => s + Math.min(n.n, g.to) - g.from, 0), pos = {}; for (const g of lie) pos[g.p] = (pos[g.p] || 0) + Math.min(n.n, g.to) - g.from;
+    const st = a => { let mx = null, mn = null, s = 0, k = 0; for (const g of lie) for (let i = g.from; i < Math.min(n.n, g.to); i++) { const v = a[i]; if (v !== v) continue; s += v; k++; if (!mx || v > mx.v) mx = { v, at: i }; if (!mn || v < mn.v) mn = { v, at: i }; } return { avg: k ? s / k : null, max: mx, min: mn }; };
+    const jp = n.events.reduce((m, e) => e.rise > (m?.rise ?? 0) ? e : m, null), from = lie[0]?.from ?? 0, to = lie.length ? Math.min(n.n, lie[lie.length - 1].to) : n.n;
+    let snore = null; if (n.snore) { const on = k => { let s = 0, t = 0; for (const g of lie) if (k === 'all' || stratum(g.p) === k) for (let i = g.from; i < Math.min(n.n, g.to); i++) { t++; if (n.snore[i] > 0) s++; } return [s, t]; }, sh = k => { const [s, t] = on(k); return t ? s / t : null; }; snore = { secs: on('all')[0], back: sh('spate'), side: sh('lateral'), loud: (n.snoreIv || []).reduce((m, v) => v.intensity > (m?.intensity ?? 0) ? v : m, null) }; }
+    return { sleep: sec(lie), up: n.pos.filter(g => g.p === 'ridicat' && g.from > from && g.to < to).reduce((s, g) => s + g.to - g.from, 0), from, to, pos, hr: { ...st(n.hr), jump: jp && { v: jp.rise, at: jp.at } }, o2: st(n.spo2), snore };
+  }
+  /* ---------- sounds and sleeper profiles ----------
+     The limits are product choices, not medical ones. */
+  const PROFILE = { position: .55, side: .55, snore: .1, talks: 2, hours: 4, nights: 3 };
+  const heard = new WeakMap(), part = () => ({ sec: 0, snore: 0, talk: 0, quiet: 0 });
+  // Seconds of snoring, talking and quiet while lying down, in total and per position. Without sound data only `sec` is filled.
+  function sounds(n) {
+    if (heard.has(n)) return heard.get(n);
+    const o = { ...part(), known: 0, talks: 0, measured: !!n.snore, sides: n.sides ?? n.source !== 'sensor', pos: {} }, tk = n.talk || [], T = new Uint8Array(n.n); for (const v of tk) T.fill(1, Math.floor(v.from), Math.ceil(v.to));
+    for (const g of n.pos) {
+      if (g.p === 'ridicat') continue; const p = !o.sides && (g.p === 'stânga' || g.p === 'dreapta') ? 'lateral' : g.p, to = Math.min(n.n, g.to), q = o.pos[p] ||= part();
+      for (let i = g.from; i < to; i++) { q.sec++; o.sec++; if (o.measured) { const k = n.snore[i] > 0 ? 'snore' : T[i] ? 'talk' : 'quiet'; q[k]++; o[k]++; } } if (p !== 'necunoscut') o.known += Math.max(0, to - g.from);
+      if (o.measured) o.talks += tk.filter(v => v.from >= g.from && v.from < to).length;
+    }
+    heard.set(n, o); return o;
+  }
+  const merge = L => L.reduce((a, s) => { for (const k of ['sec', 'snore', 'talk', 'quiet', 'known', 'talks']) a[k] += s[k]; for (const p in s.pos) { const q = a.pos[p] ||= part(); for (const k in q) q[k] += s.pos[p][k]; } return a; }, { ...part(), known: 0, talks: 0, pos: {} });
+  // One position and one sound for a group of nights, or null when no night has enough data. `sound` is null when it was not measured.
+  function profile(nights) {
+    const U = nights.map(sounds).filter(s => s.known >= PROFILE.hours * 3600); if (!U.length) return null;
+    const a = merge(U), M = U.filter(s => s.measured), m = merge(M), at = p => a.pos[p]?.sec || 0, l = at('stânga'), r = at('dreapta'), side = l + r + at('lateral'), big = x => x / a.known >= PROFILE.position;
+    const position = big(at('spate')) ? 'spate' : big(side) ? at('lateral') ? 'lateral' : l / side >= PROFILE.side ? 'stânga' : r / side >= PROFILE.side ? 'dreapta' : 'ambele' : big(at('față')) ? 'față' : 'mixt';
+    const sn = M.length && m.snore / m.sec >= PROFILE.snore, tk = M.length && m.talks / M.length >= PROFILE.talks, sound = !M.length ? null : sn && tk ? 'ambele' : sn ? 'sforait' : tk ? 'vorbit' : 'liniste';
+    return { position, sound, nights: U.length, provisional: U.length < PROFILE.nights };
+  }
+  // The 7 evenings that end `back` weeks before the evening of night n. Evenings without a recording stay empty.
+  function week(nights, n, back = 0) {
+    const day = k => Date.UTC(+k.slice(0, 4), k.slice(5, 7) - 1, +k.slice(8)) / 864e5, d1 = day(n.key) - 7 * back, L = nights.filter(x => { const d = day(x.key); return d > d1 - 7 && d <= d1; }), M = L.map(sounds).filter(s => s.measured);
+    return { nights: L, days: Array.from({ length: 7 }, (_, i) => ({ day: new Date((d1 - 6 + i) * 864e5).getUTCDate(), n: L.findLast(x => day(x.key) === d1 - 6 + i) || null })), evenings: new Set(L.map(x => x.key)).size, measured: M.length, sum: M.length ? merge(M) : null };
+  }
+  // Loudness for each of k bars. Over a long stretch a bar is the average of its time; close up, every breath is one burst.
+  function sound(n, from, to, k) {
+    const st = (to - from) / k, iv = n.snoreIv || [], hash = i => { const x = Math.sin(i * 78.233 + 4.1) * 43758.5453; return x - Math.floor(x); };
+    return Array.from({ length: k }, (_, i) => {
+      const a = from + i * st, b = a + st, jit = .78 + .22 * hash(Math.round(a * 4)), lv = s => n.snore[Math.max(0, Math.min(n.n - 1, Math.floor(s)))] || 0;
+      if (st > 2) { let s = 0, c = 0; for (let x = Math.floor(a); x < Math.max(Math.floor(a) + 1, b) && x < n.n; x++, c++) s += n.snore[x] || 0; return c ? Math.min(1, s / c * jit) : 0; }
+      let top = 0; for (let j = 0; j < 5; j++) {                  // the loudest moment inside the bar, so no burst falls between two bars
+        const t = a + (j + .5) / 5 * st, v = iv.find(v => t >= v.from && t < v.to); if (!v) continue;
+        const p = (t - v.from) * v.breathsPerMin / 60, q = p % 1, env = q < .42 ? Math.sin(Math.PI * q / .42) ** .7 : q > .55 && q < .75 ? .14 : .02; top = Math.max(top, lv(t) * env * (.8 + .2 * hash(Math.floor(p))));
+      }
+      return Math.min(1, top * jit);
     });
   }
   const top = (n, k = 4, p) => n.events.filter(e => !p || stratum(e.p) === p).sort((a, b) => a.min - b.min).slice(0, k).map(e => ({ time: clock(n, e.at), position: e.p, min: Math.round(e.min), seconds: e.dur }));
   const r1 = x => x == null ? null : Math.round(x * 10) / 10;
   const brief = n => ({ id: n.id, date: n.date, usableHours: r1(n.usable), totalHours: r1(n.H), scored: n.scored, drops: n.events.length, perHour: r1(n.odi), backPercent: n.share == null ? null : Math.round(n.share * 100), backRate: r1(n.rate.spate), sideRate: r1(n.rate.lateral), lowest: n.min == null ? null : Math.round(n.min), minutesBelow90: r1(n.low), pulse: n.hrAvg == null ? null : Math.round(n.hrAvg) });
-  return { RULE, detect, analyse, adj, compare, trend, why, Proc, board, importCSV, toCSV, demo, top, brief, posAt, stratum, clock, dateL, dateS, key, segs, r1 };
+  // The next moment the clock shows h:m. Built as a date, so a change to or from summer time is handled.
+  function alarmAt(h, m, now) { const d = new Date(now); d.setHours(h, m, 0, 0); if (d <= now) { d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); } return +d; }
+  // Usual bedtime and wake-up time, as minutes after midnight, and how far nights stray from them. Counted from noon, so 23:50 and 00:10 are close.
+  function routine(L) {
+    const at = k => { const v = L.map(x => { const d = new Date(x[k]); return (d.getHours() * 60 + d.getMinutes() + 720) % 1440; }), a = v.reduce((s, x) => s + x, 0) / v.length; return { at: (Math.round(a) + 720) % 1440, off: Math.round(Math.sqrt(v.reduce((s, x) => s + (x - a) ** 2, 0) / v.length)) }; };
+    return L.length < 3 ? null : { bed: at('from'), wake: at('to') };
+  }
+  return { RULE, alarmAt, routine, detect, analyse, adj, compare, trend, positions, gap, why, Proc, board, importCSV, importJSON, toCSV, demo, PROFILE, sounds, profile, week, overview, sound, top, brief, posAt, stratum, clock, dateL, dateS, key, segs, r1 };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

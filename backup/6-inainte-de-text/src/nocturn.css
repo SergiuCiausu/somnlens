@@ -1,0 +1,10 @@
+:root{--font:Geologica,system-ui,sans-serif;--display:Geologica,system-ui,sans-serif;--bgc:#0b0c20;--bg:#080918;--k1:#f0f1fb;--k2:#a3a8cf;--panel:linear-gradient(160deg,rgba(38,42,92,.50),rgba(17,18,44,.62));--line:rgba(130,140,230,.17);--line2:rgba(140,150,235,.26);--hov:rgba(110,122,240,.13);--act:rgba(104,118,245,.24);--actsh:inset 0 0 0 1px rgba(130,144,255,.35);--btn:rgba(110,122,240,.10);--pri:linear-gradient(100deg,#4a62e6,#a144c4 65%,#cf3f86);--prik:#fff;--prish:0 6px 22px rgba(130,70,220,.35);--sh:inset 0 1px 0 rgba(190,200,255,.08);--blur:none;--rad:18px;--trk:rgba(130,140,230,.15);--trk2:rgba(130,140,230,.35);--s1:#5B7CFA;--s2:#E0568F;--s3:#6d5fd0;--coral:#f0689c;--hot:#ff8fb8;--good:#5fd1b0;--warn:#f3bd72;--tip:#e9ebff;--tipk:#14163a;--bar:#11132c}
+body{font-weight:300}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(50% 45% at 22% 12%,rgba(50,80,220,.26),transparent),radial-gradient(45% 50% at 88% 78%,rgba(190,40,130,.17),transparent)}
+h1{font-weight:500}
+.noc{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;align-items:start}.noc>div{display:grid;gap:16px;min-width:0}
+.hub{justify-items:center;text-align:center;gap:18px!important;padding:4px 0 20px}.core{width:min(330px,82%);aspect-ratio:1}.core canvas{width:100%;height:100%;display:block}.hub h1{font-size:30px;max-width:15em}.hub>p{color:var(--k2);max-width:44ch}
+.hub .chatbox{width:100%;text-align:left;max-width:640px}.hub .chips{justify-content:center}.hub .gen{max-width:none}
+.noc .kpi{padding:14px 16px}.noc .kpi b{font-weight:400}
+@media(max-width:1300px){.noc{grid-template-columns:minmax(0,1fr) 290px}.noc>.lft{grid-column:1/-1;order:3;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.noc{grid-template-columns:minmax(0,1fr)}.noc>.lft{grid-template-columns:1fr 1fr}.hub{order:-1}.core{width:230px}}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}.step:last-child{border:0}.step>.i:first-child{color:var(--coral)}.step:hover span{text-decoration:underline}

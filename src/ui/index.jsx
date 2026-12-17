@@ -1,10 +1,13 @@
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Trend, Lanes, Ridge, Bars, Nights } from './charts.jsx';
+import { Donut, PosSound, Share, SoundNights } from './sleep.jsx';
 import { Story } from './story.jsx';
+import { Raw, Sound } from './waves.jsx';
 
-const kinds = { Trend, Lanes, Ridge, Bars, Nights };
+const kinds = { Trend, Lanes, Ridge, Bars, Nights, Sound, Raw, Donut, PosSound, Share, SoundNights };
 // One element for every chart. It measures itself, redraws when its width changes and cleans up when its page is replaced.
+let made = 0;   // every chart is its own React root, so each needs its own id prefix
 class SlChart extends HTMLElement {
   static observedAttributes = ['data-p'];
   connectedCallback() {
@@ -17,7 +20,7 @@ class SlChart extends HTMLElement {
     const K = kinds[this.dataset.k], W = this.clientWidth; if (!K || !W) return; this.w = W;
     const p = this.props || JSON.parse(this.dataset.p || 'null'); if (!p) return;
     // React may not be re-entered while it is committing, so a chart created there waits one step.
-    this.root ||= createRoot(this); flushSync(() => this.root.render(<K {...p} W={W} />));
+    this.root ||= createRoot(this, { identifierPrefix: 'c' + ++made }); flushSync(() => this.root.render(<K {...p} W={W} />));
   }
 }
 customElements.define('sl-chart', SlChart);

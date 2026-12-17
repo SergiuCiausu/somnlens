@@ -1,0 +1,4 @@
+/* Poziții */
+.pc{align-content:start;gap:12px}.pc h3{display:flex;gap:9px;align-items:center}.pc h3 i{width:10px;height:10px;border-radius:3px}.pc div p{font-size:14px;color:var(--k2)}.pc .big{display:block}.hr1{display:block;width:100%;height:40px;overflow:visible}.hr1 path{fill:none;stroke-width:2.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.def{padding:0 6px;max-width:90ch}.chg{align-content:start}.chg dl{display:grid;margin:0}.chg dl>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.chg dd{margin:0;display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums}.chg dd .i{align-self:center;color:var(--k2)}.chg dd b{font:500 21px/1.2 var(--display);letter-spacing:-.04em}.chg dd small{font-size:12.5px;color:var(--k2)}
+[data-two] .card{box-shadow:none;background:rgba(255,255,255,.5)}.card.step{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.8)}

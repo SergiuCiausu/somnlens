@@ -1,0 +1,29 @@
+/* The evidence page in docs/. Comes after style.css and land.css. */
+#land.doc{
+section{padding:44px 0;scroll-margin-top:60px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main a:not(.btn){text-underline-offset:3px;text-decoration-color:var(--trk2)}main a:hover{text-decoration-color:currentColor}
+.top .logo span{white-space:nowrap}.top a.btn{display:inline-flex;color:var(--k1);font-size:14.5px}
+.intro{padding:34px 0 20px}.intro h1{max-width:17em}.lead{max-width:58ch;margin:12px 0 26px}
+.answers ul{list-style:none;display:grid;gap:12px}.answers li{padding:18px;border-radius:var(--rad);background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);color:var(--k2)}.answers strong{color:var(--k1);font-weight:600}
+.after{margin-top:20px;max-width:66ch;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+.prose{display:grid;gap:14px;max-width:66ch;font-size:16px;line-height:1.6}.prose h2{margin-bottom:2px}.prose ul{display:grid;gap:10px;padding-left:1.15em}.prose li::marker{color:var(--trk2)}.prose strong{font-weight:600}
+.ref{white-space:nowrap;font-size:12px}.ref a{display:inline-block;min-width:20px;padding:1px 5px;border-radius:7px;background:var(--trk);text-align:center;line-height:1.45;text-decoration:none;font-weight:500;color:var(--k1)}.ref a:hover{background:var(--act)}
+/* interval charts */
+.forest{margin:0;padding:18px;gap:16px;background:rgba(255,255,255,.72)}figcaption{display:grid;gap:4px}
+.fg ul{list-style:none}.fg h4{font-size:13.5px;margin-bottom:4px}
+.ivr{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:5px 0;font-size:14px}.fl{color:var(--k2)}.fv{font-size:13px;color:var(--k2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fv b{font-weight:600;font-size:14px;color:var(--k1);margin-right:4px}
+.fp{position:relative;height:22px;grid-column:1/-1;grid-row:2;margin:0 8px}.fp i{position:absolute}
+.one{top:-5px;bottom:-5px;width:1px;background:var(--trk2)}.ci{top:10px;height:2px;min-width:2px;border-radius:2px;background:var(--s2)}.dot{top:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 2px #f8f7fe}
+.no .ci{background:var(--s1)}.no .dot{background:#f8f7fe;border:2.5px solid var(--s1)}
+.axis{padding:0;border-top:1px solid var(--line2)}.axis .fp{grid-row:1}.axis .fp i{top:4px;translate:-50% 0;font:400 12px/1.4 var(--font);color:var(--k2)}.axis .fl,.axis .fv{display:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--k2)}.key span{display:inline-flex;gap:7px;align-items:center}.k{width:11px;height:11px;border-radius:50%;background:var(--s2)}.k.no{background:none;border:2.5px solid var(--s1)}
+/* what we may say */
+#say h2{margin-bottom:22px}#say .card{padding:22px;gap:14px;background:rgba(255,255,255,.72)}blockquote{margin:0 0 8px;font:500 18px/1.45 var(--font);letter-spacing:-.01em;text-wrap:pretty}#say .card p{color:var(--k2)}
+/* sources */
+#sources h3{font-size:18px;margin:36px 0 10px}.src{list-style:none}.src li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 10px;padding:18px 0;border-top:1px solid var(--line2);scroll-margin-top:72px}.src li:target{background:linear-gradient(90deg,transparent,var(--hov) 4%,var(--hov) 96%,transparent)}.n{font:500 15px/1.6 var(--display);color:var(--k2)}.st,.sr{display:grid;gap:4px;align-content:start;overflow-wrap:anywhere}.sr{grid-column:2}.au{font-weight:600}.limits{margin-top:8px}#sources .limits h3{margin-bottom:0}
+@media(min-width:720px){section{padding:64px 0}.intro{padding:56px 0 24px}.answers ul{grid-template-columns:1fr 1fr;gap:16px}.answers li{padding:22px}.forest{padding:24px}
+.ivr{grid-template-columns:150px minmax(0,1fr) 122px;padding:2px 0}.fp,.axis .fp{grid-column:auto;grid-row:auto;margin:0}.axis .fl,.axis .fv{display:block}.src li{grid-template-columns:34px minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px}.sr{grid-column:auto}}
+@media(min-width:1000px){section{padding:76px 0}.two{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:60px}.two.even{grid-template-columns:1fr 1fr}}
+@media print{.top{display:none}section{padding:18px 0}.card,.src li{break-inside:avoid}}
+}

@@ -5,13 +5,17 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
     "phone": "node server.mjs --phone",
+    "data": "node src/make_data.mjs",
     "build": "node src/ui/build.mjs && python src/build.py",
+    "video": "remotion studio src/video/index.jsx --public-dir=src/video/public",
+    "video:render": "remotion render src/video/index.jsx Trailer somnlens-trailer-v2.mp4 --public-dir=src/video/public --muted --crf=16",
     "test": "node src/v6/core.test.js && node src/v6/assistant.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.550",
     "@remotion/player": "4.0.550",
     "esbuild": "0.28.2",
     "react": "19.3.1",

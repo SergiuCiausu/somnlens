@@ -1,5 +1,7 @@
 # Version 6: story animation (Remotion) and new charts (Recharts)
 
+**Built on 17 December 2026.** Two things changed while building. The bars don't turn into points: they rise under the line on the same nights, which shows the cause more directly. Charts don't animate when they appear, so reading them is always instant.
+
 Version 6 now uses the 6c landing page. The page it had before is `6a-noapti.html`. A full copy from before this work is in `backup/6-inainte-de-remotion/`.
 
 ## 1. The story, animated with Remotion
@@ -34,7 +36,7 @@ All charts share one style: the same thin grid, round line ends, label style, to
 | Time on the back | Landing, Tendințe | One bar per night, first and last labelled, tooltip on each |
 
 - **Kept as they are:** missing signal stays a gap, a night under 4 usable hours has no score, and simulated data is labelled.
-- **Motion:** a chart draws once when first seen. Changing tabs, hovering and moving the slider are instant.
+- **Motion:** charts appear at once. Changing tabs, hovering and moving the slider are instant.
 - **Phone:** slide a finger to read values, as now. The page still scrolls vertically over a chart.
 - **Report:** charts are printed without animation.
 

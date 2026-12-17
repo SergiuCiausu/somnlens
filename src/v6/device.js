@@ -2,11 +2,12 @@
 const Dev = {
   state: 'off', port: null, proc: null, rec: null, okFor: 0, subs: new Set(), kind: null,
   get can() { return 'serial' in navigator; }, on(fn) { this.subs.add(fn); return () => this.subs.delete(fn); }, emit() { this.subs.forEach(s => s()); },
-  fresh() { this.proc = Core.Proc({ cal: S.cal || undefined }); this.lastSec = 0; },
+  fresh() { this.proc = Core.Proc(this.kind === 'sim' ? { side: [-1, 0, 0] } : { cal: S.cal || undefined, side: S.cal && S.side || undefined }); this.lastSec = 0; },
   feed(line) { if (!this.proc.push(line, performance.now())) return; const L = this.proc.live; if (L.sec && L.sec !== this.lastSec) { this.lastSec = L.sec; this.okFor = L.contact === 'ok' ? this.okFor + 1 : 0; this.emit(); } },
   async connect() {
     this.err = null; try { this.port = await navigator.serial.requestPort(); await this.port.open({ baudRate: 115200, bufferSize: 16384 }); } catch (e) { if (e.name === 'NotFoundError') return; this.err = e.name === 'InvalidStateError' || e.name === 'NetworkError' ? 'Portul este ocupat. Închide Serial Monitor din Arduino și încearcă din nou.' : 'Conexiunea nu a pornit. Verifică să fie un cablu USB de date.'; this.emit(); return; }
-    this.kind = 'sensor'; this.state = 'live'; this.okFor = 0; this.fresh(); this.emit(); this.read();
+    // A cable put back during the night: the first part is saved as its own night, the rest is recorded as another.
+    const cut = this.rec && this.build(); this.kind = 'sensor'; this.state = 'live'; this.okFor = 0; this.fresh(); if (cut) { this.rec = { id: 'rec' + Date.now().toString(36), start: Date.now() }; if (cut.spo2.length >= 60) await S.add({ ...cut, source: 'sensor' }); else await DB.del(cut.id); } this.emit(); this.read();
   },
   async read() {
     const dec = new TextDecoder(); let buf = ''; const port = this.port;
